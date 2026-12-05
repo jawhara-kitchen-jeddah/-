@@ -6,16 +6,19 @@
   <title>جوهرة جدة لصيانة وتعديل دواليب المطابخ</title>
   <link rel="preload" as="image" href="IMG-20261115-WA0034.jpg" fetchpriority="high">
   <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zb580d1jqc");
+    (function() {
+      if (localStorage.getItem("jj_kitchen_old_exclude") === "1") return;
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "zb580d1jqc");
+    })();
   </script>
   <style>
     *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
     body{background:#f8fafc;color:#1e293b;line-height:1.5;padding-bottom:80px}
-    .header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;text-align:center;padding:25px 15px}
+    .header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;text-align:center;padding:25px 15px;cursor:pointer;user-select:none}
     .bismillah{font-size:14px;color:#93c5fd;margin-bottom:6px}
     h1{font-size:22px;margin-bottom:8px}
     .header p{font-size:14px;color:#cbd5e1}
@@ -146,11 +149,64 @@
 
     .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:8px 12px;gap:8px;box-shadow:0 -3px 10px rgba(0,0,0,0.1);z-index:99;max-width:550px;margin:auto}
     .bar a{flex:1;padding:11px 6px;border-radius:8px;text-align:center;font-weight:bold;text-decoration:none;font-size:clamp(12.5px,3.6vw,15px);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+
+    .sec-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(15, 23, 42, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+    }
+    .sec-modal.open { display: flex; }
+    .sec-modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px 18px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      border: 2px solid #1e3a8a;
+    }
+    .sec-modal-card h4 {
+      color: #0f172a;
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .sec-big-num {
+      font-size: 38px;
+      font-weight: 900;
+      color: #1e3a8a;
+      margin: 8px 0;
+    }
+    .sec-st-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 12px;
+    }
+    .sec-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
 
-  <div class="header">
+  <div class="header" id="secretTap">
     <div class="bismillah">بسم الله الرحمن الرحيم</div>
     <h1>جوهرة جدة لصيانة وتعديل دواليب المطابخ</h1>
     <p>خدمة فورية متخصصة داخل جدة بقطع غيار أصلية وضمان دقة العمل</p>
@@ -289,8 +345,103 @@
     <a href="https://wa.me/966565743171?text=السلام%20عليكم%20ورحمة%20الله%20وبركاته%20عندي%20شغل%20صيانة%20وتعديل%20دواليب%20مطابخ%20وأريد%20الاستفادة%20من%20خصم%2034%25%20وتحديد%20التكلفة" class="btn-wa">واتساب مباشر</a>
   </div>
 
+  <!-- اللوحة السرية لزوار اليوم -->
+  <div class="sec-modal" id="secModal">
+    <div class="sec-modal-card">
+      <h4>زوار الموقع اليوم</h4>
+      <div class="sec-big-num" id="dailyNum">0</div>
+      <div class="sec-st-box" id="exStat">حالة جهازك غير مستبعد</div>
+      <button type="button" class="sec-btn btn-wa" style="margin-bottom:8px;" id="exToggle">استبعاد جهازي من العد</button>
+      <button type="button" class="sec-btn btn-call" id="secClose">إغلاق</button>
+    </div>
+  </div>
+
   <script>
     (function() {
+      const EX_K = "jj_kitchen_old_exclude";
+      const LOC_DAY_D = "jj_kitchen_old_day_date";
+      const LOC_DAY_C = "jj_kitchen_old_day_cnt";
+
+      function isEx() {
+        return localStorage.getItem(EX_K) === "1";
+      }
+
+      function getRiyadhDateKey() {
+        const r = new Date(Date.now() + 3 * 3600000);
+        const y = r.getUTCFullYear();
+        const m = String(r.getUTCMonth() + 1).padStart(2, "0");
+        const d = String(r.getUTCDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      function updateDailyUI(cnt) {
+        const numEl = document.getElementById("dailyNum");
+        const stEl = document.getElementById("exStat");
+        const btnEl = document.getElementById("exToggle");
+        if (numEl) numEl.textContent = cnt;
+        if (stEl) stEl.textContent = isEx() ? "جهازك مستبعد حاليا ولا يحسب زياراتك" : "جهازك غير مستبعد";
+        if (btnEl) btnEl.textContent = isEx() ? "إلغاء استبعاد جهازي" : "استبعاد جهازي من العد";
+      }
+
+      const todayKey = getRiyadhDateKey();
+      if (localStorage.getItem(LOC_DAY_D) !== todayKey) {
+        localStorage.setItem(LOC_DAY_D, todayKey);
+        localStorage.setItem(LOC_DAY_C, "0");
+      }
+      let savedDay = parseInt(localStorage.getItem(LOC_DAY_C) || "0", 10);
+      const dayUrl = isEx()
+        ? "https://api.counterapi.dev/v1/jj-kitchens-old-daily-2026/d-" + todayKey
+        : "https://api.counterapi.dev/v1/jj-kitchens-old-daily-2026/d-" + todayKey + "/up";
+
+      fetch(dayUrl).then(function(r) { return r.json(); }).then(function(d) {
+        const dc = (d && typeof d.count === "number") ? d.count : savedDay;
+        localStorage.setItem(LOC_DAY_C, String(dc));
+        updateDailyUI(dc);
+      }).catch(function() {
+        if (!isEx()) {
+          savedDay++;
+          localStorage.setItem(LOC_DAY_C, String(savedDay));
+        }
+        updateDailyUI(savedDay);
+      });
+
+      let taps = 0;
+      let tmr;
+      const secretTap = document.getElementById("secretTap");
+      if (secretTap) {
+        secretTap.onclick = function() {
+          taps++;
+          clearTimeout(tmr);
+          tmr = setTimeout(function() { taps = 0; }, 1600);
+          if (taps >= 5) {
+            taps = 0;
+            const curKey = getRiyadhDateKey();
+            if (localStorage.getItem(LOC_DAY_D) !== curKey) {
+              localStorage.setItem(LOC_DAY_D, curKey);
+              localStorage.setItem(LOC_DAY_C, "0");
+            }
+            updateDailyUI(parseInt(localStorage.getItem(LOC_DAY_C) || "0", 10));
+            document.getElementById("secModal").classList.add("open");
+          }
+        };
+      }
+
+      const exToggle = document.getElementById("exToggle");
+      if (exToggle) {
+        exToggle.onclick = function() {
+          if (isEx()) localStorage.removeItem(EX_K);
+          else localStorage.setItem(EX_K, "1");
+          updateDailyUI(parseInt(localStorage.getItem(LOC_DAY_C) || "0", 10));
+        };
+      }
+
+      const secClose = document.getElementById("secClose");
+      if (secClose) {
+        secClose.onclick = function() {
+          document.getElementById("secModal").classList.remove("open");
+        };
+      }
+
       const now = new Date();
       const dayOfWeek = now.getDay();
       const daysUntilThursday = (4 - dayOfWeek + 7) % 7;
@@ -305,8 +456,11 @@
 
       const baseTime = new Date("2026-11-23T21:00:00").getTime();
       const hoursPassed = Math.max(0, Math.floor((Date.now() - baseTime) / 3600000));
-      let personalVisits = parseInt(localStorage.getItem("jawharat_kitchen_live_count") || "0", 10) + 1;
-      localStorage.setItem("jawharat_kitchen_live_count", personalVisits);
+      let personalVisits = parseInt(localStorage.getItem("jawharat_kitchen_live_count") || "0", 10);
+      if (!isEx()) {
+        personalVisits += 1;
+        localStorage.setItem("jawharat_kitchen_live_count", personalVisits);
+      }
 
       let currentCount = 5001 + hoursPassed + personalVisits;
       const countEl = document.getElementById("visitorCount");
