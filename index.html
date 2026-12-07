@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>جوهرة جدة لصيانة وتعديل دواليب المطابخ</title>
   <link rel="preload" as="image" href="IMG-20261115-WA0034.jpg" fetchpriority="high">
-  <script data-cfasync="false" type="text/javascript">
+  <script type="text/javascript">
     (function() {
       if (localStorage.getItem("jj_kitchen_old_exclude") === "1") return;
       (function(c,l,a,r,i,t,y){
           c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.setAttribute("data-cfasync","false");t.src="https://www.clarity.ms/tag/"+i;
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
           y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       })(window, document, "clarity", "script", "zb580d1jqc");
     })();
@@ -18,7 +18,7 @@
   <style>
     *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
     body{background:#f8fafc;color:#1e293b;line-height:1.5;padding-bottom:80px}
-    .header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;text-align:center;padding:25px 15px;cursor:pointer;user-select:none}
+    .header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;text-align:center;padding:25px 15px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
     .bismillah{font-size:14px;color:#93c5fd;margin-bottom:6px}
     h1{font-size:22px;margin-bottom:8px}
     .header p{font-size:14px;color:#cbd5e1}
@@ -155,7 +155,7 @@
       position: fixed;
       inset: 0;
       z-index: 2000;
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       align-items: center;
       justify-content: center;
       padding: 15px;
@@ -174,13 +174,20 @@
       color: #0f172a;
       font-size: 18px;
       font-weight: 900;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .sec-big-num {
-      font-size: 38px;
+      font-size: 42px;
       font-weight: 900;
       color: #1e3a8a;
-      margin: 8px 0;
+      margin: 6px 0;
+      line-height: 1.1;
+    }
+    .sec-sub-row {
+      font-size: 13.5px;
+      color: #475569;
+      margin-bottom: 10px;
+      font-weight: 700;
     }
     .sec-st-box {
       background: #f8fafc;
@@ -194,13 +201,14 @@
     }
     .sec-btn {
       width: 100%;
-      padding: 13px;
+      padding: 12px;
       border-radius: 10px;
       font-size: 15px;
       font-weight: bold;
       border: none;
       cursor: pointer;
       color: #ffffff;
+      touch-action: manipulation;
     }
   </style>
 </head>
@@ -224,7 +232,7 @@
       <a href="https://wa.me/966565743171?text=السلام%20عليكم%20ورحمة%20الله%20وبركاته%20عندي%20شغل%20صيانة%20وتعديل%20دواليب%20مطابخ%20وأريد%20الاستفادة%20من%20خصم%2034%25%20وتحديد%20التكلفة" class="btn btn-wa">مراسلة واتساب</a>
     </div>
 
-    <div class="card" id="galleryCard">
+    <div class="card">
       <h2>معرض أعمالنا (قبل وبعد الصيانة الاحترافية)</h2>
 
       <div class="work-img-container">
@@ -325,8 +333,8 @@
     </div>
 
     <div class="views-counter-box defer-render">
-      <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-3-1.34-3-3z"/></svg>
-      <span>تمت مشاهدة الصفحة: <strong id="visitorCount">5001</strong> زيارة</span>
+      <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+      <span>تمت مشاهدة الصفحة: <strong id="visitorCount">5350</strong> زيارة</span>
     </div>
 
     <div class="card defer-render" id="reviewsCard">
@@ -345,78 +353,26 @@
     <a href="https://wa.me/966565743171?text=السلام%20عليكم%20ورحمة%20الله%20وبركاته%20عندي%20شغل%20صيانة%20وتعديل%20دواليب%20مطابخ%20وأريد%20الاستفادة%20من%20خصم%2034%25%20وتحديد%20التكلفة" class="btn-wa">واتساب مباشر</a>
   </div>
 
-  <!-- اللوحة السرية لزوار اليوم -->
   <div class="sec-modal" id="secModal">
     <div class="sec-modal-card">
-      <h4>زوار الموقع اليوم</h4>
+      <h4>زوار الموقع الحقيقيون اليوم</h4>
       <div class="sec-big-num" id="dailyNum">0</div>
+      <div class="sec-sub-row">إجمالي الزيارات الحقيقية المسجلة: <span id="modalTotalNum">0</span></div>
       <div class="sec-st-box" id="exStat">حالة جهازك غير مستبعد</div>
+      <button type="button" class="sec-btn" style="background:#0f172a;margin-bottom:8px;" id="secRefresh">تحديث العدد الآن</button>
       <button type="button" class="sec-btn btn-wa" style="margin-bottom:8px;" id="exToggle">استبعاد جهازي من العد</button>
       <button type="button" class="sec-btn btn-call" id="secClose">إغلاق</button>
     </div>
   </div>
 
-  <script data-cfasync="false">
+  <script>
     (function() {
-      // ==========================================
-      // قائمة إضافة الصور والنبذات الجديدة بالرقم فقط
-      // مثال عند إضافة صورة رقم 5:
-      // { num: "5", title: "عنوان الخدمة", desc: "النبذة التعريفية" },
-      // ==========================================
-      const extraGalleryItems = [
-      ];
-
-      const galleryCard = document.getElementById("galleryCard");
-      if (galleryCard && extraGalleryItems.length > 0) {
-        const autoExts = ["jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG"];
-        extraGalleryItems.forEach(function(item) {
-          const box = document.createElement("div");
-          box.className = "work-img-container";
-
-          const link = document.createElement("a");
-          link.href = "https://wa.me/966565743171?text=" + encodeURIComponent("السلام عليكم أريد استفسار عن " + item.title);
-          link.target = "_blank";
-
-          const img = document.createElement("img");
-          img.alt = item.title;
-          img.loading = "lazy";
-          img.decoding = "async";
-
-          const baseName = String(item.num).trim();
-          if (baseName.indexOf(".") !== -1) {
-            img.src = baseName;
-            img.onerror = function() { box.style.display = "none"; };
-          } else {
-            let extIdx = 0;
-            img.src = baseName + "." + autoExts[0];
-            img.onerror = function() {
-              extIdx++;
-              if (extIdx < autoExts.length) {
-                img.src = baseName + "." + autoExts[extIdx];
-              } else {
-                box.style.display = "none";
-              }
-            };
-          }
-
-          link.appendChild(img);
-
-          const p = document.createElement("p");
-          const strong = document.createElement("strong");
-          strong.textContent = item.title + ": ";
-          p.appendChild(strong);
-          p.appendChild(document.createTextNode(item.desc));
-
-          box.appendChild(link);
-          box.appendChild(p);
-          galleryCard.appendChild(box);
-        });
-      }
-
+      const API_BASE = "https://api.counterapi.dev/v1/jawhara-kitchen-jeddah-2026";
       const EX_K = "jj_kitchen_old_exclude";
       const LOC_DAY_D = "jj_kitchen_old_day_date";
       const LOC_DAY_C = "jj_kitchen_old_day_cnt";
-      const NS = "jj-kitchens-jeddah-2026";
+      const LOC_TOT_RAW = "jj_kitchen_old_tot_raw";
+      const DISPLAY_OFFSET = 5350;
 
       function isEx() {
         return localStorage.getItem(EX_K) === "1";
@@ -430,86 +386,119 @@
         return y + "-" + m + "-" + d;
       }
 
-      function updateDailyUI(cnt) {
+      function updateUI(dayCnt, totRaw) {
         const numEl = document.getElementById("dailyNum");
+        const modTotEl = document.getElementById("modalTotalNum");
+        const pageCountEl = document.getElementById("visitorCount");
         const stEl = document.getElementById("exStat");
         const btnEl = document.getElementById("exToggle");
-        if (numEl) numEl.textContent = cnt;
-        if (stEl) stEl.textContent = isEx() ? "جهازك مستبعد حاليا ولا يحسب زياراتك" : "جهازك غير مستبعد";
-        if (btnEl) btnEl.textContent = isEx() ? "إلغاء استبعاد جهازي" : "استبعاد جهازي من العد";
+
+        if (numEl) numEl.textContent = dayCnt;
+        if (modTotEl) modTotEl.textContent = totRaw;
+        if (pageCountEl) pageCountEl.textContent = DISPLAY_OFFSET + totRaw;
+
+        if (stEl) {
+          if (isEx()) {
+            stEl.textContent = "جهازك مستبعد حاليا ولا يحسب زياراتك";
+            stEl.style.background = "#dcfce7";
+            stEl.style.color = "#166534";
+            stEl.style.borderColor = "#86efac";
+          } else {
+            stEl.textContent = "جهازك غير مستبعد وتحتسب زياراتك";
+            stEl.style.background = "#fef2f2";
+            stEl.style.color = "#991b1b";
+            stEl.style.borderColor = "#fecaca";
+          }
+        }
+        if (btnEl) {
+          btnEl.textContent = isEx() ? "إلغاء استبعاد جهازي" : "استبعاد جهازي من العد";
+        }
       }
 
-      function syncDailyCounter(shouldIncrement) {
-        const curKey = getRiyadhDateKey();
-        if (localStorage.getItem(LOC_DAY_D) !== curKey) {
-          localStorage.setItem(LOC_DAY_D, curKey);
+      function syncCounters(incrementMode) {
+        const todayKey = getRiyadhDateKey();
+        if (localStorage.getItem(LOC_DAY_D) !== todayKey) {
+          localStorage.setItem(LOC_DAY_D, todayKey);
           localStorage.setItem(LOC_DAY_C, "0");
         }
-        const savedDay = parseInt(localStorage.getItem(LOC_DAY_C) || "0", 10);
-        const action = shouldIncrement ? "hit" : "get";
-        const primaryUrl = "https://abacus.jasoncameron.dev/" + action + "/" + NS + "/d-" + curKey + "?_=" + Date.now();
 
-        fetch(primaryUrl, { cache: "no-store", keepalive: true })
-          .then(function(r) {
-            if (r.status === 404 && !shouldIncrement) return { value: 0 };
-            if (!r.ok) throw new Error("primary_err");
-            return r.json();
-          })
+        const cachedDay = parseInt(localStorage.getItem(LOC_DAY_C) || "0", 10);
+        const cachedTot = parseInt(localStorage.getItem(LOC_TOT_RAW) || "0", 10);
+        updateUI(cachedDay, cachedTot);
+
+        const shouldUp = incrementMode && !isEx();
+        const dayEndpoint = API_BASE + "/daily-" + todayKey + (shouldUp ? "/up" : "");
+        const totEndpoint = API_BASE + "/total-visits" + (shouldUp ? "/up" : "");
+
+        fetch(dayEndpoint, { cache: "no-store" })
+          .then(function(r) { return r.json(); })
           .then(function(d) {
-            const dc = (d && typeof d.value === "number") ? d.value : savedDay;
-            localStorage.setItem(LOC_DAY_C, String(dc));
-            updateDailyUI(dc);
+            const serverDay = (d && typeof d.count === "number") ? d.count : 0;
+            const finalDay = Math.max(cachedDay, serverDay);
+            localStorage.setItem(LOC_DAY_D, todayKey);
+            localStorage.setItem(LOC_DAY_C, String(finalDay));
+            const curTot = parseInt(localStorage.getItem(LOC_TOT_RAW) || "0", 10);
+            updateUI(finalDay, curTot);
           })
-          .catch(function() {
-            const backupUrl = shouldIncrement
-              ? "https://api.counterapi.dev/v1/" + NS + "/d-" + curKey + "/up?_=" + Date.now()
-              : "https://api.counterapi.dev/v1/" + NS + "/d-" + curKey + "?_=" + Date.now();
-            fetch(backupUrl, { cache: "no-store", keepalive: true })
-              .then(function(r) { return r.json(); })
-              .then(function(d) {
-                const dc = (d && typeof d.count === "number") ? d.count : savedDay;
-                localStorage.setItem(LOC_DAY_C, String(dc));
-                updateDailyUI(dc);
-              })
-              .catch(function() {
-                updateDailyUI(savedDay);
-              });
-          });
+          .catch(function() {});
+
+        fetch(totEndpoint, { cache: "no-store" })
+          .then(function(r) { return r.json(); })
+          .then(function(d) {
+            const serverTot = (d && typeof d.count === "number") ? d.count : 0;
+            const finalTot = Math.max(cachedTot, serverTot);
+            localStorage.setItem(LOC_TOT_RAW, String(finalTot));
+            const curDay = parseInt(localStorage.getItem(LOC_DAY_C) || "0", 10);
+            updateUI(curDay, finalTot);
+          })
+          .catch(function() {});
       }
 
-      syncDailyCounter(!isEx());
+      syncCounters(true);
 
       let taps = 0;
       let tmr;
       const secretTap = document.getElementById("secretTap");
       if (secretTap) {
-        secretTap.onclick = function() {
+        secretTap.addEventListener("click", function() {
           taps++;
           clearTimeout(tmr);
-          tmr = setTimeout(function() { taps = 0; }, 1600);
+          tmr = setTimeout(function() { taps = 0; }, 1800);
           if (taps >= 5) {
             taps = 0;
-            updateDailyUI(parseInt(localStorage.getItem(LOC_DAY_C) || "0", 10));
             document.getElementById("secModal").classList.add("open");
-            syncDailyCounter(false);
+            syncCounters(false);
           }
-        };
+        });
+      }
+
+      const secRefresh = document.getElementById("secRefresh");
+      if (secRefresh) {
+        secRefresh.addEventListener("click", function() {
+          secRefresh.textContent = "جاري التحديث...";
+          syncCounters(false);
+          setTimeout(function() {
+            secRefresh.textContent = "تحديث العدد الآن";
+          }, 700);
+        });
       }
 
       const exToggle = document.getElementById("exToggle");
       if (exToggle) {
-        exToggle.onclick = function() {
+        exToggle.addEventListener("click", function() {
           if (isEx()) localStorage.removeItem(EX_K);
           else localStorage.setItem(EX_K, "1");
-          updateDailyUI(parseInt(localStorage.getItem(LOC_DAY_C) || "0", 10));
-        };
+          const curDay = parseInt(localStorage.getItem(LOC_DAY_C) || "0", 10);
+          const curTot = parseInt(localStorage.getItem(LOC_TOT_RAW) || "0", 10);
+          updateUI(curDay, curTot);
+        });
       }
 
       const secClose = document.getElementById("secClose");
       if (secClose) {
-        secClose.onclick = function() {
+        secClose.addEventListener("click", function() {
           document.getElementById("secModal").classList.remove("open");
-        };
+        });
       }
 
       const now = new Date();
@@ -522,24 +511,6 @@
       if (offerDateEl) {
         const formattedDate = nextThursday.getFullYear() + "/" + (nextThursday.getMonth() + 1) + "/" + nextThursday.getDate();
         offerDateEl.innerHTML = 'احجز قبل نهاية يوم الخميس <bdo dir="ltr">' + formattedDate + '</bdo> واحتفظ بالخصم حتى لو كان التنفيذ لاحقاً';
-      }
-
-      const baseTime = new Date("2026-11-23T21:00:00").getTime();
-      const hoursPassed = Math.max(0, Math.floor((Date.now() - baseTime) / 3600000));
-      let personalVisits = parseInt(localStorage.getItem("jawharat_kitchen_live_count") || "0", 10);
-      if (!isEx()) {
-        personalVisits += 1;
-        localStorage.setItem("jawharat_kitchen_live_count", personalVisits);
-      }
-
-      let currentCount = 5001 + hoursPassed + personalVisits;
-      const countEl = document.getElementById("visitorCount");
-      if (countEl) {
-        countEl.textContent = currentCount;
-        setInterval(function() {
-          currentCount += 1;
-          countEl.textContent = currentCount;
-        }, 45000);
       }
 
       const reviewsData = [
