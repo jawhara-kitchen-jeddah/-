@@ -147,6 +147,70 @@
       line-height: 1.6;
     }
 
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .faq-item[open] {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .faq-item summary {
+      list-style: none;
+      padding: 13px 14px;
+      font-size: 14.5px;
+      font-weight: bold;
+      color: #0f172a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: bold;
+      color: #2563eb;
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+    .faq-answer {
+      padding: 0 14px 13px;
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.7;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      background: #ffffff;
+    }
+    .faq-highlight {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+    .faq-highlight[open] {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+    .faq-highlight summary {
+      color: #991b1b;
+    }
+    .faq-highlight summary::after {
+      color: #dc2626;
+    }
+
     .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:8px 12px;gap:8px;box-shadow:0 -3px 10px rgba(0,0,0,0.1);z-index:99;max-width:550px;margin:auto}
     .bar a{flex:1;padding:11px 6px;border-radius:8px;text-align:center;font-weight:bold;text-decoration:none;font-size:clamp(12.5px,3.6vw,15px);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 
@@ -344,6 +408,55 @@
       </div>
       
       <div class="reviews-slider" id="reviewsSlider"></div>
+    </div>
+
+    <div class="card defer-render" id="faqCard">
+      <h2>الأسئلة الشائعة وطريقة الحصول على خصم 34%</h2>
+      <div class="faq-list">
+
+        <details class="faq-item faq-highlight" open>
+          <summary>كيف أحصل على عرض خصم 34% المتاح حالياً</summary>
+          <div class="faq-answer">
+            للحصول على خصم 34% تواصل معنا عبر الاتصال المباشر على الرقم 0543782319 أو عبر زر الواتساب وأرسل صور الأعطال أو الدواليب المطلوب صيانتها قبل نهاية يوم الخميس وسيتم تحديد السعر وتثبيت الخصم لك فوراً وتحتفظ بالخصم حتى لو كان موعد التنفيذ لاحقاً
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>هل يشمل خصم 34% جميع أعمال صيانة وتعديل المطابخ</summary>
+          <div class="faq-answer">
+            نعم يشمل الخصم جميع خدمات الصيانة والتعديل ومنها تغيير المفصلات الهيدروليك واستبدال سحابات الأدراج وتعديل وقص الدواليب لغسالة الصحون وترميم الفورميكا وتبديل المقابض
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>هل تقومون بصيانة مطابخ الألمنيوم ومطابخ الخشب معاً</summary>
+          <div class="faq-answer">
+            نعم نقوم بصيانة وتعديل وترميم جميع أنواع مطابخ الألمنيوم والخشب بجميع مقاساتها مع معالجة آثار الرطوبة وتغيير القواعد التالفة بقطع قوية وعالية الجودة
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>كيف أعرف تكلفة الصيانة قبل حضور الفني</summary>
+          <div class="faq-answer">
+            أرسل لنا صور الجزء المطلوب صيانته أو تعديله عبر الواتساب وسنوضح لك التكلفة التقديرية بكل شفافية مع تطبيق خصم 34% والاتفاق الكامل على السعر قبل البدء في العمل
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>ما هي الأحياء التي تقدمون فيها الخدمة داخل جدة</summary>
+          <div class="faq-answer">
+            خدمتنا فورية وتغطي جميع أحياء مدينة جدة بالكامل مع سرعة في الوصول والتزام تام بالمواعيد المتفق عليها
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>هل قطع الغيار أصلية وهل يوجد ضمان على دقة العمل</summary>
+          <div class="faq-answer">
+            نعم نستخدم مفصلات هيدروليك وسحابات رولمان بلي أصلية تتحمل الاستخدام اليومي والأوزان العالية مع ضمان دقة التركيب ووزنية الأبواب والأدراج بنعومة تامة
+          </div>
+        </details>
+
+      </div>
     </div>
 
   </div>
