@@ -45,6 +45,9 @@
     .box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;text-align:center}
     .box strong{display:block;color:#0f172a;font-size:13px;margin-bottom:3px}
     .box span{font-size:11px;color:#64748b}
+    .box-discount{grid-column:1 / -1;background:#fef2f2;border:1px solid #fca5a5}
+    .box-discount strong{color:#b91c1c;font-size:14.5px}
+    .box-discount span{color:#7f1d1d;font-size:12px;font-weight:600}
     .defer-render{content-visibility:auto;contain-intrinsic-size:300px}
 
     .views-counter-box {
@@ -374,42 +377,6 @@
 
     </div>
 
-    <div class="card defer-render">
-      <h2>مميزات الخدمة بجدة</h2>
-      <div class="grid">
-        <div class="box">
-          <strong>سرعة في الوصول</strong>
-          <span>خدمة فورية في جميع أحياء جدة</span>
-        </div>
-        <div class="box">
-          <strong>قطع أصلية قوية</strong>
-          <span>مفصلات وسحابات متينة تعيش طويلا</span>
-        </div>
-        <div class="box">
-          <strong>دقة واحترافية</strong>
-          <span>خبرة متخصصة بوزن وتعديل المطابخ</span>
-        </div>
-        <div class="box">
-          <strong>أسعار مناسبة</strong>
-          <span>وضوح كامل في السعر قبل البدء</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="views-counter-box defer-render">
-      <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-      <span>تمت مشاهدة الصفحة: <strong id="visitorCount">5350</strong> زيارة</span>
-    </div>
-
-    <div class="card defer-render" id="reviewsCard">
-      <h2>آراء العملاء بعد تنفيذ الشغل في جدة</h2>
-      <div class="reviews-hint">
-        <span>اسحب في أي اتجاه ⇄</span>
-      </div>
-      
-      <div class="reviews-slider" id="reviewsSlider"></div>
-    </div>
-
     <div class="card defer-render" id="faqCard">
       <h2>الأسئلة الشائعة وطريقة الحصول على خصم 34%</h2>
       <div class="faq-list">
@@ -457,6 +424,46 @@
         </details>
 
       </div>
+    </div>
+
+    <div class="card defer-render">
+      <h2>مميزات الخدمة بجدة</h2>
+      <div class="grid">
+        <div class="box">
+          <strong>سرعة في الوصول</strong>
+          <span>خدمة فورية في جميع أحياء جدة</span>
+        </div>
+        <div class="box">
+          <strong>قطع أصلية قوية</strong>
+          <span>مفصلات وسحابات متينة تعيش طويلا</span>
+        </div>
+        <div class="box">
+          <strong>دقة واحترافية</strong>
+          <span>خبرة متخصصة بوزن وتعديل المطابخ</span>
+        </div>
+        <div class="box">
+          <strong>أسعار مناسبة</strong>
+          <span>وضوح كامل في السعر قبل البدء</span>
+        </div>
+        <div class="box box-discount">
+          <strong>خصم خاص 34% لفترة محدودة</strong>
+          <span>خصم حقيقي على جميع أعمال صيانة وتعديل دواليب المطابخ مع إمكانية تثبيت الخصم عند الحجز</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="views-counter-box defer-render">
+      <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+      <span>تمت مشاهدة الصفحة: <strong id="visitorCount">5350</strong> زيارة</span>
+    </div>
+
+    <div class="card defer-render" id="reviewsCard">
+      <h2>آراء العملاء بعد تنفيذ الشغل في جدة</h2>
+      <div class="reviews-hint">
+        <span>اسحب في أي اتجاه ⇄</span>
+      </div>
+      
+      <div class="reviews-slider" id="reviewsSlider"></div>
     </div>
 
   </div>
