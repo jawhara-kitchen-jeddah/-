@@ -290,8 +290,8 @@
   <div class="container">
 
     <div class="offer-banner">
-      عرض خاص <span>خصم 34%</span> على صيانة وتعديل دواليب المطابخ بجدة
-      <span class="offer-date" id="weeklyOfferDate">احجز قبل نهاية يوم الخميس القادم واحتفظ بالخصم حتى لو كان التنفيذ لاحقاً</span>
+      🎁 عرض خاص لفترة محدودة <span>خصم 34%</span> على صيانة وتعديل دواليب المطابخ بجدة
+      <span class="offer-date" id="weeklyOfferDate">احجز خدمتك الآن واستفد من الخصم الحصري ينتهي هذا العرض بنهاية <strong>يوم الإثنين</strong> تمام الساعة <strong>9:28 مساءً</strong> اتصل الآن أو راسلنا واتساب لتثبيت العرض باسمك حتى لو كان التنفيذ لاحقاً</span>
     </div>
 
     <div class="actions">
@@ -621,17 +621,22 @@
         });
       }
 
-      const now = new Date();
-      const dayOfWeek = now.getDay();
-      const daysUntilThursday = (4 - dayOfWeek + 7) % 7;
-      const nextThursday = new Date(now);
-      nextThursday.setDate(now.getDate() + daysUntilThursday);
-
-      const offerDateEl = document.getElementById("weeklyOfferDate");
-      if (offerDateEl) {
-        const formattedDate = nextThursday.getFullYear() + "/" + (nextThursday.getMonth() + 1) + "/" + nextThursday.getDate();
-        offerDateEl.innerHTML = 'احجز قبل نهاية يوم الخميس <bdo dir="ltr">' + formattedDate + '</bdo> واحتفظ بالخصم حتى لو كان التنفيذ لاحقاً';
+      function updateDailyNextDayOffer() {
+        const riyadhNow = new Date(Date.now() + 3 * 3600000);
+        const tomorrowRiyadh = new Date(Date.UTC(
+          riyadhNow.getUTCFullYear(),
+          riyadhNow.getUTCMonth(),
+          riyadhNow.getUTCDate() + 1
+        ));
+        const arabicDays = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+        const nextDayName = arabicDays[tomorrowRiyadh.getUTCDay()];
+        const offerDateEl = document.getElementById("weeklyOfferDate");
+        if (offerDateEl) {
+          offerDateEl.innerHTML = 'احجز خدمتك الآن واستفد من الخصم الحصري ينتهي هذا العرض بنهاية <strong>يوم ' + nextDayName + '</strong> تمام الساعة <strong>9:28 مساءً</strong> اتصل الآن أو راسلنا واتساب لتثبيت العرض باسمك حتى لو كان التنفيذ لاحقاً';
+        }
       }
+      updateDailyNextDayOffer();
+      setInterval(updateDailyNextDayOffer, 30000);
 
       const reviewsData = [
         {
