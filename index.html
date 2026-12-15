@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>جوهرة جدة لصيانة وتعديل دواليب المطابخ</title>
+  <title>جوهرة جدة لصيانة وتعديل دواليب المطابخ | خصم 45%</title>
   <link rel="preload" as="image" href="IMG-20261115-WA0034.jpg" fetchpriority="high">
   <script type="text/javascript">
     (function() {
@@ -17,19 +17,142 @@
   </script>
   <style>
     *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-    body{background:#f8fafc;color:#1e293b;line-height:1.5;padding-bottom:80px}
+    body{background:#f8fafc;color:#1e293b;line-height:1.5;padding-bottom:96px}
     .header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;text-align:center;padding:25px 15px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
     .bismillah{font-size:14px;color:#93c5fd;margin-bottom:6px}
     h1{font-size:22px;margin-bottom:8px}
     .header p{font-size:14px;color:#cbd5e1}
     .container{max-width:550px;margin:auto;padding:15px}
-    .offer-banner{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;text-align:center;padding:13px 15px;border-radius:10px;margin-bottom:14px;font-weight:bold;font-size:15px;border:2px dashed #fde047;box-shadow:0 4px 10px rgba(220,38,38,0.25);line-height:1.6}
-    .offer-banner span{color:#fde047;font-size:18px;font-weight:900}
-    .offer-date{display:block;font-size:13.5px;color:#fef08a;margin-top:4px;font-weight:bold}
-    .actions{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-    .btn{display:flex;align-items:center;justify-content:center;padding:13px;border-radius:10px;font-size:16px;font-weight:bold;text-decoration:none}
-    .btn-call{background:#2563eb;color:#fff}
+
+    .avail-badge{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      background:#ecfdf5;
+      border:1.5px solid #22c55e;
+      color:#166534;
+      font-size:13.5px;
+      font-weight:800;
+      text-align:center;
+      padding:9px 12px;
+      border-radius:10px;
+      margin-bottom:12px;
+      box-shadow:0 2px 6px rgba(34,197,94,0.12);
+    }
+    .avail-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:#16a34a;
+      box-shadow:0 0 0 3px rgba(22,163,74,0.3);
+      flex-shrink:0;
+      animation:availPulse 1.4s ease-in-out infinite;
+    }
+    @keyframes availPulse{
+      0%,100%{transform:scale(1);opacity:1;box-shadow:0 0 0 3px rgba(22,163,74,0.35)}
+      50%{transform:scale(1.15);opacity:0.75;box-shadow:0 0 0 7px rgba(22,163,74,0)}
+    }
+
+    .offer-banner{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;text-align:center;padding:14px 14px 15px;border-radius:12px;margin-bottom:12px;font-weight:bold;font-size:15px;border:2px dashed #fde047;box-shadow:0 4px 12px rgba(220,38,38,0.25);line-height:1.6}
+    .offer-banner span.pct{color:#fde047;font-size:19px;font-weight:900}
+    .offer-date{display:block;font-size:13px;color:#fef08a;margin-top:4px;margin-bottom:11px;font-weight:700}
+
+    .cd-row{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:8px;
+      max-width:270px;
+      margin:0 auto;
+    }
+    .cd-cell{
+      background:rgba(15,23,42,0.26);
+      border:1px solid rgba(253,224,71,0.5);
+      border-bottom:2.5px solid #fde047;
+      border-radius:9px;
+      padding:6px 4px;
+    }
+    .cd-cell span{
+      display:block;
+      font-size:18px;
+      font-weight:900;
+      color:#fde047;
+      line-height:1.15;
+    }
+    .cd-cell small{
+      display:block;
+      font-size:11.5px;
+      font-weight:700;
+      color:#ffffff;
+      margin-top:2px;
+    }
+
+    .trust-strip{
+      background:#ffffff;
+      border:1px solid #dbeafe;
+      border-right:4px solid #2563eb;
+      border-radius:10px;
+      padding:10px 12px;
+      margin-bottom:13px;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      box-shadow:0 2px 5px rgba(15,23,42,0.04);
+    }
+    .trust-row{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:13.5px;
+      font-weight:700;
+      color:#0f172a;
+    }
+    .trust-row span.ok{
+      color:#16a34a;
+      font-weight:900;
+      font-size:15px;
+      flex-shrink:0;
+    }
+
+    .actions{display:flex;flex-direction:column;gap:11px;margin-bottom:20px}
+    .btn{display:flex;align-items:center;justify-content:center;padding:13px;border-radius:11px;font-size:16px;font-weight:bold;text-decoration:none}
+    .btn-call{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff}
+    .btn-call-stack{flex-direction:column;gap:2px;line-height:1.25;text-align:center}
+    .btn-call-title{font-size:16.5px;font-weight:900}
+    .btn-call-num{font-size:15px;font-weight:800;color:#dbeafe;letter-spacing:0.8px;direction:ltr}
+    .pulse-call{animation:callPulse 1.8s ease-in-out infinite}
+    @keyframes callPulse{
+      0%{transform:scale(1);box-shadow:0 4px 12px rgba(37,99,235,0.3),0 0 0 0 rgba(37,99,235,0.55)}
+      50%{transform:scale(1.022);box-shadow:0 6px 18px rgba(37,99,235,0.4),0 0 0 9px rgba(37,99,235,0)}
+      100%{transform:scale(1);box-shadow:0 4px 12px rgba(37,99,235,0.3),0 0 0 0 rgba(37,99,235,0)}
+    }
     .btn-wa{background:#16a34a;color:#fff}
+    .wa-wrap{display:flex;flex-direction:column;gap:6px}
+    .wa-note{
+      text-align:center;
+      font-size:13px;
+      font-weight:700;
+      color:#15803d;
+      background:#f0fdf4;
+      border:1px solid #bbf7d0;
+      border-radius:9px;
+      padding:7px 10px;
+      line-height:1.5;
+    }
+
+    .saving-banner{
+      background:#eff6ff;
+      border:1px solid #bfdbfe;
+      border-right:4px solid #1e3a8a;
+      color:#1e3a8a;
+      font-size:13.5px;
+      font-weight:800;
+      padding:9px 12px;
+      border-radius:9px;
+      margin-bottom:14px;
+      line-height:1.55;
+    }
+
     .card{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 2px 5px rgba(0,0,0,0.05)}
     .card h2{font-size:18px;color:#0f172a;margin-bottom:12px;border-right:4px solid #2563eb;padding-right:8px}
     .item{display:flex;gap:10px;margin-bottom:12px;border-bottom:1px solid #f1f5f9;padding-bottom:10px}
@@ -215,7 +338,9 @@
     }
 
     .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:8px 12px;gap:8px;box-shadow:0 -3px 10px rgba(0,0,0,0.1);z-index:99;max-width:550px;margin:auto}
-    .bar a{flex:1;padding:11px 6px;border-radius:8px;text-align:center;font-weight:bold;text-decoration:none;font-size:clamp(12.5px,3.6vw,15px);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+    .bar a{flex:1;padding:9px 6px;border-radius:9px;text-align:center;font-weight:bold;text-decoration:none;font-size:clamp(12px,3.4vw,14px);display:flex;align-items:center;justify-content:center;line-height:1.25}
+    .bar .btn-call-title{font-size:clamp(12.5px,3.5vw,14.5px)}
+    .bar .btn-call-num{font-size:clamp(11.5px,3.2vw,13px)}
 
     .sec-modal {
       display: none;
@@ -289,18 +414,41 @@
 
   <div class="container">
 
+    <div class="avail-badge">
+      <span class="avail-dot"></span>
+      <span>الفني متاح الآن للتحرك داخل جدة والحجز مفتوح لموعد اليوم</span>
+    </div>
+
     <div class="offer-banner">
-      🎁 عرض خاص لفترة محدودة <span>خصم 34%</span> على صيانة وتعديل دواليب المطابخ بجدة
-      <span class="offer-date" id="weeklyOfferDate">احجز خدمتك الآن واستفد من الخصم الحصري ينتهي هذا العرض بنهاية <strong>يوم الإثنين</strong> تمام الساعة <strong>9:28 مساءً</strong> اتصل الآن أو راسلنا واتساب لتثبيت العرض باسمك حتى لو كان التنفيذ لاحقاً</span>
+      🎁 عرض اليوم <span class="pct">خصم 45%</span> على صيانة وتعديل دواليب المطابخ بجدة
+      <span class="offer-date">احجز خدمتك الآن واستفد من الخصم الحصري ينتهي عرض اليوم الساعة 11:59 مساءً — اتصل أو راسلنا واتساب لتثبيت الخصم باسمك حتى لو كان التنفيذ لاحقاً</span>
+      <div class="cd-row">
+        <div class="cd-cell"><span id="cdH">00</span><small>ساعة</small></div>
+        <div class="cd-cell"><span id="cdM">00</span><small>دقيقة</small></div>
+        <div class="cd-cell"><span id="cdS">00</span><small>ثانية</small></div>
+      </div>
+    </div>
+
+    <div class="trust-strip">
+      <div class="trust-row"><span class="ok">✓</span><span>حضور سريع في نفس اليوم داخل جدة</span></div>
+      <div class="trust-row"><span class="ok">✓</span><span>الدفع بعد الانتهاء وتجربة الأبواب والأدراج بنفسك</span></div>
+      <div class="trust-row"><span class="ok">✓</span><span>قطع غيار أصلية وضمان على التركيب والوزنية</span></div>
     </div>
 
     <div class="actions">
-      <a href="tel:0543782319" class="btn btn-call">اتصال مباشر 0543782319</a>
-      <a href="https://wa.me/966543782319?text=السلام%20عليكم%20ورحمة%20الله%20وبركاته%20عندي%20شغل%20صيانة%20وتعديل%20دواليب%20مطابخ%20وأريد%20الاستفادة%20من%20خصم%2034%25%20وتحديد%20التكلفة" class="btn btn-wa">مراسلة واتساب</a>
+      <a href="tel:0543782319" class="btn btn-call btn-call-stack pulse-call">
+        <span class="btn-call-title">اطلب الفني الآن</span>
+        <span class="btn-call-num">0543782319</span>
+      </a>
+      <div class="wa-wrap">
+        <a href="https://wa.me/966543782319?text=السلام%20عليكم%20ورحمة%20الله%20وبركاته%20عندي%20شغل%20صيانة%20وتعديل%20دواليب%20مطابخ%20وأريد%20الاستفادة%20من%20خصم%2045%25%20وتحديد%20التكلفة" class="btn btn-wa">احصل على التسعيرة واتساب</a>
+        <div class="wa-note">صور العطل وأرسله الآن لتعرف التكلفة النهائية قبل حضور الفني</div>
+      </div>
     </div>
 
     <div class="card">
       <h2>معرض أعمالنا (قبل وبعد الصيانة الاحترافية)</h2>
+      <div class="saving-banner">جدد مطبخك وأرجعه كالجديد بتكلفة بسيطة بدلاً من تغييره بالكامل</div>
 
       <div class="work-img-container">
         <a href="https://wa.me/966543782319?text=السلام%20عليكم%20أريد%20استفسار%20عن%20صيانة%20الأبواب%20ووزنية%20المفصلات" target="_blank">
@@ -327,7 +475,7 @@
         <a href="https://wa.me/966543782319?text=السلام%20عليكم%20أريد%20استفسار%20عن%20تغيير%20السحابات%20ومجاري%20الأدراج" target="_blank">
           <img src="IMG-20261115-WA0037.jpg" alt="تغيير سحابات ومجاري الأدراج" loading="lazy" decoding="async">
         </a>
-        <p><strong>تغيير سحابات ومجاري الأدراج التالفة:</strong> هل أصبحت أدراج مطبخك ثقيلة في الحركة أو تصدر أصواتاً مزعجة وتخرج عن مسارها وتتعبك في الفتح والإغلاق؟ نقدم لك الحل الجذري باستبدال المجاري القديمة بسحابات رولمان بلي أصلية وقوية تتحمل أثقل الأوزان وتمنع الاحتكاك نهائياً لتستمتع بحركة سلسة ومريحة للغاية، اطلب الخدمة الآن ولا تأجل راحة مطبخك، ونقدم لكم أيضاً خدمات الصيانة الشاملة والمحترفة لجميع غرف النوم والسراير ودواليب المطابخ بأعلى جودة ودقة، مع عرض خاص خصم 34% لفترة محدودة على كافة أعمال الصيانة والتركيب بجدة، تواصل معنا الآن لتحصل على أفضل خدمة متكاملة لمنزلك.</p>
+        <p><strong>تغيير سحابات ومجاري الأدراج التالفة:</strong> هل أصبحت أدراج مطبخك ثقيلة في الحركة أو تصدر أصواتاً مزعجة وتخرج عن مسارها وتتعبك في الفتح والإغلاق؟ نقدم لك الحل الجذري باستبدال المجاري القديمة بسحابات رولمان بلي أصلية وقوية تتحمل أثقل الأوزان وتمنع الاحتكاك نهائياً لتستمتع بحركة سلسة ومريحة للغاية، اطلب الخدمة الآن ولا تأجل راحة مطبخك، ونقدم لكم أيضاً خدمات الصيانة الشاملة والمحترفة لجميع غرف النوم والسراير ودواليب المطابخ بأعلى جودة ودقة، مع عرض اليوم خصم 45% لفترة محدودة على كافة أعمال الصيانة والتركيب بجدة، تواصل معنا الآن لتحصل على أفضل خدمة متكاملة لمنزلك.</p>
       </div>
 
     </div>
@@ -378,18 +526,18 @@
     </div>
 
     <div class="card defer-render" id="faqCard">
-      <h2>الأسئلة الشائعة وطريقة الحصول على خصم 34%</h2>
+      <h2>الأسئلة الشائعة وطريقة الحصول على خصم 45%</h2>
       <div class="faq-list">
 
         <details class="faq-item faq-highlight" open>
-          <summary>كيف أحصل على عرض خصم 34% المتاح حالياً</summary>
+          <summary>كيف أحصل على عرض خصم 45% المتاح حالياً</summary>
           <div class="faq-answer">
-            للحصول على خصم 34% تواصل معنا عبر الاتصال المباشر على الرقم 0543782319 أو عبر زر الواتساب وأرسل صور الأعطال أو الدواليب المطلوب صيانتها قبل نهاية يوم الخميس وسيتم تحديد السعر وتثبيت الخصم لك فوراً وتحتفظ بالخصم حتى لو كان موعد التنفيذ لاحقاً
+            للحصول على خصم 45% تواصل معنا عبر الاتصال المباشر على الرقم 0543782319 أو عبر زر الواتساب وأرسل صور الأعطال أو الدواليب المطلوب صيانتها قبل انتهاء عرض اليوم وسيتم تحديد السعر وتثبيت الخصم لك فوراً وتحتفظ بالخصم حتى لو كان موعد التنفيذ لاحقاً
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>هل يشمل خصم 34% جميع أعمال صيانة وتعديل المطابخ</summary>
+          <summary>هل يشمل خصم 45% جميع أعمال صيانة وتعديل المطابخ</summary>
           <div class="faq-answer">
             نعم يشمل الخصم جميع خدمات الصيانة والتعديل ومنها تغيير المفصلات الهيدروليك واستبدال سحابات الأدراج وتعديل وقص الدواليب لغسالة الصحون وترميم الفورميكا وتبديل المقابض
           </div>
@@ -405,7 +553,7 @@
         <details class="faq-item">
           <summary>كيف أعرف تكلفة الصيانة قبل حضور الفني</summary>
           <div class="faq-answer">
-            أرسل لنا صور الجزء المطلوب صيانته أو تعديله عبر الواتساب وسنوضح لك التكلفة التقديرية بكل شفافية مع تطبيق خصم 34% والاتفاق الكامل على السعر قبل البدء في العمل
+            أرسل لنا صور الجزء المطلوب صيانته أو تعديله عبر الواتساب وسنوضح لك التكلفة التقديرية بكل شفافية مع تطبيق خصم 45% والاتفاق الكامل على السعر قبل البدء في العمل
           </div>
         </details>
 
@@ -446,7 +594,7 @@
           <span>وضوح كامل في السعر قبل البدء</span>
         </div>
         <div class="box box-discount">
-          <strong>خصم خاص 34% لفترة محدودة</strong>
+          <strong>خصم اليوم 45% لفترة محدودة</strong>
           <span>خصم حقيقي على جميع أعمال صيانة وتعديل دواليب المطابخ مع إمكانية تثبيت الخصم عند الحجز</span>
         </div>
       </div>
@@ -469,8 +617,11 @@
   </div>
 
   <div class="bar">
-    <a href="tel:0543782319" class="btn-call">اتصال <span dir="ltr">0543782319</span></a>
-    <a href="https://wa.me/966543782319?text=السلام%20عليكم%20ورحمة%20الله%20وبركاته%20عندي%20شغل%20صيانة%20وتعديل%20دواليب%20مطابخ%20وأريد%20الاستفادة%20من%20خصم%2034%25%20وتحديد%20التكلفة" class="btn-wa">واتساب مباشر</a>
+    <a href="tel:0543782319" class="btn-call btn-call-stack pulse-call">
+      <span class="btn-call-title">اطلب الفني الآن</span>
+      <span class="btn-call-num">0543782319</span>
+    </a>
+    <a href="https://wa.me/966543782319?text=السلام%20عليكم%20ورحمة%20الله%20وبركاته%20عندي%20شغل%20صيانة%20وتعديل%20دواليب%20مطابخ%20وأريد%20الاستفادة%20من%20خصم%2045%25%20وتحديد%20التكلفة" class="btn-wa">احصل على التسعيرة واتساب</a>
   </div>
 
   <div class="sec-modal" id="secModal">
@@ -621,22 +772,21 @@
         });
       }
 
-      function updateDailyNextDayOffer() {
-        const riyadhNow = new Date(Date.now() + 3 * 3600000);
-        const tomorrowRiyadh = new Date(Date.UTC(
-          riyadhNow.getUTCFullYear(),
-          riyadhNow.getUTCMonth(),
-          riyadhNow.getUTCDate() + 1
-        ));
-        const arabicDays = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-        const nextDayName = arabicDays[tomorrowRiyadh.getUTCDay()];
-        const offerDateEl = document.getElementById("weeklyOfferDate");
-        if (offerDateEl) {
-          offerDateEl.innerHTML = 'احجز خدمتك الآن واستفد من الخصم الحصري ينتهي هذا العرض بنهاية <strong>يوم ' + nextDayName + '</strong> تمام الساعة <strong>9:28 مساءً</strong> اتصل الآن أو راسلنا واتساب لتثبيت العرض باسمك حتى لو كان التنفيذ لاحقاً';
-        }
+      function updateOfferTimer() {
+        const off = 3 * 3600000;
+        const now = new Date(Date.now() + off);
+        const endOfDay = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 23, 59, 59, 999));
+        const tgt = endOfDay.getTime() - off;
+        const diff = Math.max(0, tgt - Date.now());
+        const hEl = document.getElementById("cdH");
+        const mEl = document.getElementById("cdM");
+        const sEl = document.getElementById("cdS");
+        if (hEl) hEl.textContent = String(Math.floor(diff / 3600000)).padStart(2, "0");
+        if (mEl) mEl.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+        if (sEl) sEl.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
       }
-      updateDailyNextDayOffer();
-      setInterval(updateDailyNextDayOffer, 30000);
+      updateOfferTimer();
+      setInterval(updateOfferTimer, 1000);
 
       const reviewsData = [
         {
@@ -647,12 +797,12 @@
         {
           name: "أم معاذ العتيبي",
           photo: "https://randomuser.me/api/portraits/women/12.jpg",
-          text: "تعامل راقي وأمانة عالية عدلوا لي دولاب المطبخ وركبوا مكان غسالة الصحون بشكل مرتب جداً واستفدت من خصم 34%"
+          text: "تعامل راقي وأمانة عالية عدلوا لي دولاب المطبخ وركبوا مكان غسالة الصحون بشكل مرتب جداً واستفدت من خصم 45%"
         },
         {
           name: "طارق الزهراني",
           photo: "https://randomuser.me/api/portraits/men/3.jpg",
-          text: "استفدت من عرض خصم 34% وحجزت الموعد قبل يوم الخميس وثبتوا لي الخصم رغم أن التنفيذ كان الأسبوع اللي بعده"
+          text: "استفدت من عرض خصم 45% وحجزت الموعد قبل انتهاء العرض وثبتوا لي الخصم رغم أن التنفيذ كان الأسبوع اللي بعده"
         },
         {
           name: "ماجد القحطاني",
@@ -677,7 +827,7 @@
         {
           name: "فيصل السبيعي",
           photo: "https://randomuser.me/api/portraits/men/13.jpg",
-          text: "لحقت عرض خصم 34% وفرق معي السعر كثير مقارنة بباقي الورش بجدة والشغل طلع فوق الممتاز"
+          text: "لحقت عرض خصم 45% وفرق معي السعر كثير مقارنة بباقي الورش بجدة والشغل طلع فوق الممتاز"
         },
         {
           name: "سلطان الدوسري",
@@ -697,12 +847,12 @@
         {
           name: "سلمان البلوي",
           photo: "https://randomuser.me/api/portraits/men/22.jpg",
-          text: "حجزت عبر الواتساب قبل نهاية العرض واحتفظوا لي بخصم 34% وجوني في اليوم اللي حددته بالضبط"
+          text: "حجزت عبر الواتساب قبل نهاية العرض واحتفظوا لي بخصم 45% وجوني في اليوم اللي حددته بالضبط"
         },
         {
           name: "أم سارة الشمري",
           photo: "https://randomuser.me/api/portraits/women/36.jpg",
-          text: "حجزت معهم قبل يوم الخميس عشان أثبت عرض الخصم 34% وجوني بالوقت المحدد وصلحوا كل الأدراج بسرعة ونظافة"
+          text: "حجزت معهم عشان أثبت عرض الخصم 45% وجوني بالوقت المحدد وصلحوا كل الأدراج بسرعة ونظافة"
         },
         {
           name: "يوسف الشمراني",
@@ -722,7 +872,7 @@
         {
           name: "فهد الرويلي",
           photo: "https://randomuser.me/api/portraits/men/35.jpg",
-          text: "عرض الخصم 34% حقيقي وموفر جداً غيرت عندهم كل مفصلات المطبخ وسحابات الأدراج بسعر ممتاز"
+          text: "عرض الخصم 45% حقيقي وموفر جداً غيرت عندهم كل مفصلات المطبخ وسحابات الأدراج بسعر ممتاز"
         },
         {
           name: "عبدالرحمن المطيري",
@@ -747,7 +897,7 @@
         {
           name: "مشعل الثقفي",
           photo: "https://randomuser.me/api/portraits/men/46.jpg",
-          text: "تواصلت معهم وحجزت العرض قبل الخميس وجاء الفني بعد ثلاث أيام وطبق لي خصم 34% بكل مصداقية"
+          text: "تواصلت معهم وحجزت العرض وجاء الفني بعد ثلاث أيام وطبق لي خصم 45% بكل مصداقية"
         },
         {
           name: "وليد الهذلي",
@@ -782,7 +932,7 @@
         {
           name: "راشد الوقداني",
           photo: "https://randomuser.me/api/portraits/men/67.jpg",
-          text: "التزام تام بالاتفاق والخصم المعلن 34% والقطع كلها أصلية ومختومة تعامل محترم يشكرون عليه"
+          text: "التزام تام بالاتفاق والخصم المعلن 45% والقطع كلها أصلية ومختومة تعامل محترم يشكرون عليه"
         },
         {
           name: "طلال المقاطي",
