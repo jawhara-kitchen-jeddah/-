@@ -510,17 +510,16 @@
         const daysUntilThursday = (4 - day + 7) % 7;
         const target = new Date(now);
         target.setDate(now.getDate() + daysUntilThursday);
-        return target.toLocaleDateString("ar-SA", {
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        });
+        const year = target.getFullYear();
+        const month = String(target.getMonth() + 1).padStart(2, "0");
+        const d = String(target.getDate()).padStart(2, "0");
+        return year + "/" + month + "/" + d;
       }
 
       const offerDateEl = document.getElementById("offerDateText");
       if (offerDateEl) {
         const thursdayDate = getNextThursdayDate();
-        offerDateEl.textContent = "احجز خدمتك الآن واستفد من الخصم الحصري ينتهي العرض يوم الخميس " + thursdayDate + " — اتصل أو راسلنا واتساب لتثبيت الخصم باسمك حتى لو كان التنفيذ لاحقاً";
+        offerDateEl.innerHTML = 'احجز خدمتك الآن واستفد من الخصم الحصري ينتهي العرض يوم الخميس <span dir="ltr">' + thursdayDate + '</span> — اتصل أو راسلنا واتساب لتثبيت الخصم باسمك حتى لو كان التنفيذ لاحقاً';
       }
 
       const SEARCH_PRESETS = {
