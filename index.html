@@ -37,7 +37,7 @@
     .trust-row span.ok{color:#16a34a;font-weight:900;font-size:15px;flex-shrink:0}
 
     .actions{display:flex;flex-direction:column;gap:11px;margin-bottom:16px}
-    .btn{display:flex;align-items:center;justify-content:center;padding:13px;border-radius:11px;font-size:16px;font-weight:bold;text-decoration:none;border:none;cursor:pointer}
+    .btn{display:flex;align-items:center;justify-content:center;padding:13px;border-radius:11px;font-size:16px;font-weight:bold;text-decoration:none}
     .btn-call{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff}
     .btn-call-stack{flex-direction:column;gap:2px;line-height:1.25;text-align:center}
     .btn-call-title{font-size:16.5px;font-weight:900}
@@ -45,16 +45,13 @@
     .pulse-call{animation:callPulse 1.8s ease-in-out infinite}
     @keyframes callPulse{0%{transform:scale(1);box-shadow:0 4px 12px rgba(37,99,235,0.3),0 0 0 0 rgba(37,99,235,0.55)}50%{transform:scale(1.022);box-shadow:0 6px 18px rgba(37,99,235,0.4),0 0 0 9px rgba(37,99,235,0)}100%{transform:scale(1);box-shadow:0 4px 12px rgba(37,99,235,0.3),0 0 0 0 rgba(37,99,235,0)}}
     .btn-wa{background:#16a34a;color:#fff}
-    .btn-select-service{background:linear-gradient(135deg,#0f172a,#334155);color:#fde047;font-size:15px;font-weight:800}
     .wa-wrap{display:flex;flex-direction:column;gap:6px}
     .wa-note{text-align:center;font-size:13px;font-weight:700;color:#15803d;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:7px 10px;line-height:1.5}
 
-    .service-picker{background:#fff;border:1.5px solid #2563eb;border-radius:12px;padding:12px;margin-bottom:16px;display:none;box-shadow:0 4px 12px rgba(37,99,235,0.08)}
-    .service-picker.open{display:block}
-    .service-picker-title{font-size:13.5px;font-weight:800;color:#0f172a;margin-bottom:9px;text-align:center}
-    .service-chips{display:flex;flex-wrap:wrap;gap:8px}
-    .service-chip{flex:1 1 calc(50% - 4px);background:#f8fafc;border:1.5px solid #cbd5e1;color:#0f172a;padding:9px 8px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;text-align:center}
-    .service-chip.active{background:#eff6ff;border-color:#2563eb;color:#1d4ed8}
+    .service-picker-box{background:#ffffff;border:1.5px solid #2563eb;border-radius:12px;padding:12px;margin-bottom:16px;box-shadow:0 2px 6px rgba(37,99,235,0.08)}
+    .service-picker-label{display:block;font-size:13.5px;font-weight:900;color:#0f172a;margin-bottom:7px}
+    .service-select{width:100%;padding:12px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:15px;font-weight:800;outline:none}
+    .service-select:focus{border-color:#16a34a;background:#f0fdf4}
 
     .saving-banner{background:#eff6ff;border:1px solid #bfdbfe;border-right:4px solid #1e3a8a;color:#1e3a8a;font-size:13.5px;font-weight:800;padding:9px 12px;border-radius:9px;margin-bottom:14px;line-height:1.55}
 
@@ -97,7 +94,7 @@
     .faq-item summary::-webkit-details-marker{display:none}
     .faq-item summary::after{content:"+";font-size:18px;font-weight:bold;color:#2563eb;flex-shrink:0}
     .faq-item[open] summary::after{content:"−"}
-    .faq-answer{padding:10px 14px 13px;font-size:13.5px;color:#334155;line-height:1.7;border-top:1px solid #e2e8f0;background:#ffffff}
+    .faq-answer{padding:0 14px 13px;font-size:13.5px;color:#334155;line-height:1.7;border-top:1px solid #e2e8f0;padding-top:10px;background:#ffffff}
     .faq-highlight{border-color:#dc2626;background:#fef2f2}
     .faq-highlight[open]{border-color:#dc2626;background:#fef2f2}
     .faq-highlight summary{color:#991b1b}
@@ -130,9 +127,9 @@
     </div>
 
     <div class="trust-strip">
-      <div class="trust-row"><span class="ok">✓</span><span>خبرة 10 سنوات في صيانة وتعديل وتركيب مطابخ جدة</span></div>
-      <div class="trust-row"><span class="ok">✓</span><span>السعر شفاف وواضح على حسب نتيجة الشغل بدون أي لف أو رسوم مخفية</span></div>
-      <div class="trust-row"><span class="ok">✓</span><span>حضور سريع في نفس اليوم داخل جدة والدفع بعد التجربة</span></div>
+      <div class="trust-row"><span class="ok">✓</span><span>خبرة 10 سنوات في صيانة وتركيب وتعديل المطابخ بجدة</span></div>
+      <div class="trust-row"><span class="ok">✓</span><span>السعر شفاف وواضح على حسب نتيجة الشغل بدون أي رسوم مخفية</span></div>
+      <div class="trust-row"><span class="ok">✓</span><span>حضور سريع في نفس اليوم والدفع بعد التجربة وضمان الوزنية</span></div>
     </div>
 
     <div class="actions">
@@ -140,25 +137,21 @@
         <span class="btn-call-title">دق على الفني الحين</span>
         <span class="btn-call-num">0543782319</span>
       </a>
-      <button type="button" id="toggleServicePicker" class="btn btn-select-service">
-        اختار نوع الصيانة بتاعتك
-      </button>
       <div class="wa-wrap">
-        <a id="waBtnTop" href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B4%D8%BA%D9%84%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%81%D9%8A%20%D8%AC%D8%AF%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D8%A7%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%B4%D9%81%D8%A7%D9%81%20%D8%AD%D8%B3%D8%A8%20%D9%86%D8%AA%D9%8A%D8%AC%D8%A9%20%D8%A7%D9%84%D8%B4%D8%BA%D9%84%20%D9%85%D8%B9%20%D8%AE%D8%B5%D9%85%2027%25" class="btn btn-wa">احصل على التسعيرة واتساب</a>
+        <a id="waBtnTop" href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B4%D8%BA%D9%84%20%D9%85%D8%B7%D8%A8%D8%AE%20%D9%81%D9%8A%20%D8%AC%D8%AF%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D8%A7%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%B4%D9%81%D8%A7%D9%81%20%D8%AD%D8%B3%D8%A8%20%D9%86%D8%AA%D9%8A%D8%AC%D8%A9%20%D8%A7%D9%84%D8%B4%D8%BA%D9%84%20%D9%85%D8%B9%20%D8%AE%D8%B5%D9%85%2027%25" class="btn btn-wa">احصل على التسعيرة واتساب</a>
         <div class="wa-note">صور العطل وأرسله الحين — السعر شفاف على حسب نتيجة الشغل قبل ما نبدأ</div>
       </div>
     </div>
 
-    <div class="service-picker" id="servicePicker">
-      <div class="service-picker-title">اختر الخدمة عشان تظهر صورها وتتحدث رسالة الواتساب والتعليقات:</div>
-      <div class="service-chips">
-        <button type="button" class="service-chip active" data-service="maintenance">صيانة ومفصلات</button>
-        <button type="button" class="service-chip" data-service="color">تغيير لون وتجديد</button>
-        <button type="button" class="service-chip" data-service="install">فك وتركيب مطابخ</button>
-        <button type="button" class="service-chip" data-service="dishwasher">غسالة صحون</button>
-        <button type="button" class="service-chip" data-service="drawers">سحابات وأدراج</button>
-        <button type="button" class="service-chip" data-service="moisture">رطوبة وفورميكا</button>
-      </div>
+    <div class="service-picker-box">
+      <label for="serviceSelect" class="service-picker-label">اختار نوع الصيانة بتاعتك (يغيّر الصور والتعليقات والواتساب فوراً)</label>
+      <select id="serviceSelect" class="service-select">
+        <option value="maintenance">صيانة مفصلات وأبواب مطابخ</option>
+        <option value="drawers">تغيير سحابات ومجاري أدراج</option>
+        <option value="install">فك وتركيب ووزنية مطابخ</option>
+        <option value="dishwasher">تعديل وقص دواليب غسالة الصحون</option>
+        <option value="color">تغيير لون وتجديد واجهات المطبخ</option>
+      </select>
     </div>
 
     <div class="card" id="galleryCard">
@@ -166,11 +159,393 @@
       <div class="saving-banner" id="galleryBanner">رجّع مطبخك كالجديد والسعر شفاف على حسب نتيجة الشغل بدلاً من تغييره بالكامل</div>
 
       <div class="work-img-container" data-service="maintenance">
-        <a href="https://wa.me/966543782319" target="_blank">
-          <img src="IMG-20261115-WA0034.jpg" alt="صيانة أبواب المطابخ وتغيير المفصلات" fetchpriority="high" decoding="async">
+        <a data-wa-card="maintenance" href="https://wa.me/966543782319" target="_blank">
+          <img id="img-maintenance" src="IMG-20261115-WA0034.jpg" alt="صيانة أبواب المطابخ وتغيير المفصلات" fetchpriority="high" decoding="async">
         </a>
-        <p data-copy="maintenance"><strong>صيانة أبواب المطابخ ووزنية المفصلات:</strong> نضبط الأبواب المايلة ونركب مفصلات هيدروليك أصلية بخبرة 10 سنوات، والسعر شفاف على حسب نتيجة الشغل.</p>
+        <p data-copy="maintenance"><strong>صيانة أبواب المطابخ ووزنية المفصلات:</strong> هل تعاني من ميلان الأبواب أو عدم إغلاقها بشكل محكم؟ لا داعي لاستبدال مطبخك بالكامل! نحن نعيد الحياة لأبواب مطبخك ونقوم بتركيب مفصلات هيدروليك أصلية وعالية الجودة تتحمل كثرة الاستخدام مع ضبط الميزان بدقة تامة لتغلق الأبواب بنعومة وسلاسة كأنها جديدة تماماً، والسعر شفاف على حسب نتيجة الشغل، خبرة 10 سنوات في جدة.</p>
+      </div>
+
+      <div class="work-img-container" data-service="dishwasher">
+        <a data-wa-card="dishwasher" href="https://wa.me/966543782319" target="_blank">
+          <img id="img-dishwasher" src="IMG-20261115-WA0033.jpg" alt="ترميم وتعديل دواليب غسالة الصحون والفورميكا" loading="lazy" decoding="async">
+        </a>
+        <p data-copy="dishwasher"><strong>ترميم الفورميكا وتعديل الدواليب لغسالة الصحون:</strong> نعالج آثار الرطوبة وتلف الألواح أسفل الأحواض ونجهز ونعدل أماكن غسالات الصحون والميكرويف بدقة واحترافية عالية مع الحفاظ الكامل على شكل وديكور المطبخ، والسعر شفاف على حسب نتيجة الشغل، خبرة 10 سنوات في جدة.</p>
+      </div>
+
+      <div class="work-img-container" data-service="install">
+        <a data-wa-card="install" href="https://wa.me/966543782319" target="_blank">
+          <img id="img-install" src="IMG-20261115-WA0031(1).jpg" alt="فك وتركيب وصيانة دولاب التخزين" loading="lazy" decoding="async">
+        </a>
+        <p data-copy="install"><strong>فك وتركيب وصيانة دولاب التخزين والدواليب الواقفة:</strong> الدواليب الطولية ووحدات التخزين والشبك والأرفف الداخلية تحتاج لخبرة ودقة في الفك والتركيب والوزنية لضمان ثباتها وعدم هبوطها مع مرور الوقت، نحن نتولى تركيب وتعديل وصيانة وتثبيت كافة الدواليب، والسعر شفاف على حسب نتيجة الشغل، خبرة 10 سنوات في جدة.</p>
+      </div>
+
+      <div class="work-img-container" data-service="drawers">
+        <a data-wa-card="drawers" href="https://wa.me/966543782319" target="_blank">
+          <img id="img-drawers" src="IMG-20261115-WA0037.jpg" alt="تغيير سحابات ومجاري الأدراج" loading="lazy" decoding="async">
+        </a>
+        <p data-copy="drawers"><strong>تغيير سحابات ومجاري الأدراج التالفة:</strong> نبدل المجاري القديمة بسحابات رولمان بلي أصلية وقوية تتحمل أثقل الأوزان وتمنع الاحتكاك نهائياً لتستمتع بحركة سلسة ومريحة للغاية، مع عرض اليوم خصم 27% والسعر شفاف على حسب نتيجة الشغل بجدة.</p>
       </div>
 
       <div class="work-img-container" data-service="color">
-        <a href="
+        <a data-wa-card="color" href="https://wa.me/966543782319" target="_blank">
+          <img id="img-color" src="IMG-20261115-WA0033.jpg" alt="تغيير لون وتجديد واجهات المطبخ" loading="lazy" decoding="async">
+        </a>
+        <p data-copy="color"><strong>تغيير لون وتجديد واجهات المطابخ:</strong> نجدد شكل مطبخك ونعالج التلف والبهتان بدون تغيير المطبخ بالكامل، مع وزنية الأبواب والمقابض والسعر شفاف على حسب نتيجة الشغل وخصم 27% بجدة.</p>
+      </div>
+
+    </div>
+
+    <div class="card defer-render">
+      <h2>خدمات صيانة وتركيب المطابخ المتاحة</h2>
+      <div class="item">
+        <div class="check">✓</div>
+        <div>
+          <h3>تصليح واستبدال المفصلات الهيدروليك</h3>
+          <p>علاج سقوط وارتخاء أبواب الدواليب وتركيب مفصلات هيدروليك أصلية ضد الصدأ مع ضبط ميزان الأبواب بدقة كاملة</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="check">✓</div>
+        <div>
+          <h3>تغيير سحابات ومسارات الأدراج الأصلية</h3>
+          <p>استبدال مجاري وسحابات الأدراج التالفة بسحابات رولمان بلي قوية تتحمل الأوزان العالية مع نعومة تامة بالحركة</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="check">✓</div>
+        <div>
+          <h3>فك وتركيب وتعديل الدواليب لغسالة الصحون</h3>
+          <p>فك وتركيب المطابخ وتجهيز وتعديل أماكن غسالات الصحون والميكرويف بدقة واحترافية عالية مع الحفاظ الكامل على شكل وديكور المطبخ</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="check">✓</div>
+        <div>
+          <h3>تغيير لون وترميم مطابخ الألمنيوم والخشب</h3>
+          <p>معالجة أضرار الرطوبة وتآكل الألواح وتجديد الواجهات وتغيير القواعد التالفة أسفل الأحواض باحترافية</p>
+        </div>
+      </div>
+      <div class="item">
+        <div class="check">✓</div>
+        <div>
+          <h3>تبديل المقابض وتجديد إكسسوارات الدواليب</h3>
+          <p>تركيب مسكات حديثة وسلال سحب داخلية ومساعدات رفع هيدروليك للأبواب العلوية لتجديد مظهر المطبخ بالكامل</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card defer-render" id="faqCard">
+      <h2>الأسئلة الشائعة وطريقة الحصول على خصم 27%</h2>
+      <div class="faq-list">
+        <details class="faq-item faq-highlight" open>
+          <summary>كيف أحصل على عرض خصم 27% المتاح حالياً</summary>
+          <div class="faq-answer">
+            للحصول على خصم 27% تواصل معنا عبر الاتصال المباشر على الرقم 0543782319 أو عبر زر الواتساب وأرسل صور الأعطال أو الدواليب المطلوب صيانتها أو تركيبها أو تجديدها قبل انتهاء عرض اليوم وسيتم تحديد السعر الشفاف على حسب نتيجة الشغل وتثبيت الخصم لك فوراً
+          </div>
+        </details>
+        <details class="faq-item" open>
+          <summary>هل يشمل خصم 27% جميع أعمال صيانة وتعديل وتركيب المطابخ</summary>
+          <div class="faq-answer">
+            نعم يشمل الخصم جميع خدمات الصيانة والتعديل والتركيب وتغيير اللون ومنها المفصلات الهيدروليك وسحابات الأدراج وفك وتركيب الدواليب وتعديل غسالة الصحون وترميم الفورميكا
+          </div>
+        </details>
+        <details class="faq-item" open>
+          <summary>هل تقومون بصيانة وتركيب مطابخ الألمنيوم ومطابخ الخشب معاً</summary>
+          <div class="faq-answer">
+            نعم خبرة 10 سنوات في صيانة وتعديل وتركيب وترميم جميع أنواع مطابخ الألمنيوم والخشب بجميع مقاساتها داخل جدة
+          </div>
+        </details>
+        <details class="faq-item" open>
+          <summary>كيف أعرف تكلفة الصيانة أو التركيب وهل السعر شفاف؟</summary>
+          <div class="faq-answer">
+            أرسل لنا صور الجزء المطلوب عبر الواتساب وسنوضح لك التكلفة بكل شفافية على حسب نتيجة الشغل مع تطبيق خصم 27% والاتفاق الكامل قبل البدء
+          </div>
+        </details>
+        <details class="faq-item" open>
+          <summary>ما هي الأحياء التي تقدمون فيها الخدمة داخل جدة</summary>
+          <div class="faq-answer">
+            خدمتنا فورية وتغطي جميع أحياء مدينة جدة بالكامل مع سرعة في الوصول والتزام تام بالمواعيد المتفق عليها
+          </div>
+        </details>
+        <details class="faq-item" open>
+          <summary>هل قطع الغيار أصلية وهل يوجد ضمان على دقة العمل</summary>
+          <div class="faq-answer">
+            نعم نستخدم مفصلات هيدروليك وسحابات رولمان بلي أصلية تتحمل الاستخدام اليومي والأوزان العالية مع ضمان دقة التركيب ووزنية الأبواب والأدراج بنعومة تامة
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="card defer-render">
+      <h2>مميزات الخدمة بجدة</h2>
+      <div class="grid">
+        <div class="box"><strong>خبرة 10 سنوات</strong><span>تخصص كامل في مطابخ جدة</span></div>
+        <div class="box"><strong>قطع أصلية قوية</strong><span>مفصلات وسحابات متينة تعيش طويلا</span></div>
+        <div class="box"><strong>سرعة في الوصول</strong><span>خدمة فورية في جميع أحياء جدة</span></div>
+        <div class="box"><strong>سعر شفاف حسب النتيجة</strong><span>وضوح كامل في السعر قبل البدء</span></div>
+        <div class="box box-discount">
+          <strong>خصم اليوم 27% لفترة محدودة</strong>
+          <span>السعر شفاف على حسب نتيجة الشغل مع إمكانية تثبيت الخصم عند الحجز</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card defer-render" id="reviewsCard">
+      <h2 id="reviewsTitle">آراء العملاء بعد تنفيذ الشغل في جدة</h2>
+      <div class="reviews-hint"><span>اسحب في أي اتجاه ⇄</span></div>
+      <div class="reviews-slider" id="reviewsSlider"></div>
+    </div>
+
+  </div>
+
+  <div class="bar">
+    <a id="callBtnBar" href="tel:0543782319" class="btn-call btn-call-stack pulse-call">
+      <span class="btn-call-title">دق على الفني الحين</span>
+      <span class="btn-call-num">0543782319</span>
+    </a>
+    <a id="waBtnBar" href="https://wa.me/966543782319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B4%D8%BA%D9%84%20%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D8%AF%D9%88%D8%A7%D9%84%D9%8A%D8%A8%20%D9%85%D8%B7%D8%A7%D8%A8%D8%AE%20%D9%81%D9%8A%20%D8%AC%D8%AF%D8%A9%20%D9%88%D8%A3%D8%A8%D8%BA%D8%A7%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A7%D9%84%D8%B4%D9%81%D8%A7%D9%81%20%D8%AD%D8%B3%D8%A8%20%D9%86%D8%AA%D9%8A%D8%AC%D8%A9%20%D8%A7%D9%84%D8%B4%D8%BA%D9%84%20%D9%85%D8%B9%20%D8%AE%D8%B5%D9%85%2027%25" class="btn-wa">احصل على التسعيرة واتساب</a>
+  </div>
+
+  <script>
+    (function() {
+      const PHONE_WA = "966543782319";
+
+      const MEDIA_CONFIG = {
+        maintenance: "IMG-20261115-WA0034.jpg",
+        dishwasher:  "IMG-20261115-WA0033.jpg",
+        install:     "IMG-20261115-WA0031(1).jpg",
+        drawers:     "IMG-20261115-WA0037.jpg",
+        color:       "IMG-20261115-WA0033.jpg"
+      };
+
+      const BASE_REVIEWS = [
+        { name: "سعيد الغامدي", photo: "https://randomuser.me/api/portraits/men/1.jpg" },
+        { name: "أم معاذ العتيبي", photo: "https://randomuser.me/api/portraits/women/12.jpg" },
+        { name: "طارق الزهراني", photo: "https://randomuser.me/api/portraits/men/3.jpg" },
+        { name: "ماجد القحطاني", photo: "https://randomuser.me/api/portraits/men/6.jpg" },
+        { name: "زياد الشهري", photo: "https://randomuser.me/api/portraits/men/8.jpg" },
+        { name: "خالد المالكي", photo: "https://randomuser.me/api/portraits/men/10.jpg" },
+        { name: "نورة الحربي", photo: "https://randomuser.me/api/portraits/women/24.jpg" },
+        { name: "فيصل السبيعي", photo: "https://randomuser.me/api/portraits/men/13.jpg" },
+        { name: "سلطان الدوسري", photo: "https://randomuser.me/api/portraits/men/15.jpg" },
+        { name: "عمر العنزي", photo: "https://randomuser.me/api/portraits/men/17.jpg" },
+        { name: "نواف الجهني", photo: "https://randomuser.me/api/portraits/men/20.jpg" },
+        { name: "سلمان البلوي", photo: "https://randomuser.me/api/portraits/men/22.jpg" },
+        { name: "أم سارة الشمري", photo: "https://randomuser.me/api/portraits/women/36.jpg" },
+        { name: "يوسف الشمراني", photo: "https://randomuser.me/api/portraits/men/26.jpg" },
+        { name: "هاني الأحمدي", photo: "https://randomuser.me/api/portraits/men/29.jpg" },
+        { name: "سامي السلمي", photo: "https://randomuser.me/api/portraits/men/32.jpg" },
+        { name: "فهد الرويلي", photo: "https://randomuser.me/api/portraits/men/35.jpg" },
+        { name: "عبدالرحمن المطيري", photo: "https://randomuser.me/api/portraits/men/38.jpg" },
+        { name: "منيرة العمري", photo: "https://randomuser.me/api/portraits/women/48.jpg" },
+        { name: "بندر العسيري", photo: "https://randomuser.me/api/portraits/men/40.jpg" },
+        { name: "تركي البقمي", photo: "https://randomuser.me/api/portraits/men/44.jpg" },
+        { name: "مشعل الثقفي", photo: "https://randomuser.me/api/portraits/men/46.jpg" },
+        { name: "وليد الهذلي", photo: "https://randomuser.me/api/portraits/men/49.jpg" },
+        { name: "ناصر المرزوقي", photo: "https://randomuser.me/api/portraits/men/53.jpg" },
+        { name: "أم ريم الخالدي", photo: "https://randomuser.me/api/portraits/women/62.jpg" },
+        { name: "إبراهيم الصاعدي", photo: "https://randomuser.me/api/portraits/men/56.jpg" },
+        { name: "عادل الحارثي", photo: "https://randomuser.me/api/portraits/men/60.jpg" },
+        { name: "ياسر الجعيد", photo: "https://randomuser.me/api/portraits/men/63.jpg" },
+        { name: "راشد الوقداني", photo: "https://randomuser.me/api/portraits/men/67.jpg" },
+        { name: "طلال المقاطي", photo: "https://randomuser.me/api/portraits/men/70.jpg" }
+      ];
+
+      const REVIEW_LINES = {
+        maintenance: [
+          "وزنوا الأبواب وركبوا مفصلات هيدروليك أصلية والسعر شفاف حسب نتيجة الشغل",
+          "كان عندي ميلان في أبواب المطبخ وبعد خصم 27% رجعت تقفل بهدوء",
+          "خبرة 10 سنوات واضحة في الوزنية والمواعيد بجدة"
+        ],
+        drawers: [
+          "غيروا سحابات الأدراج بقطع قوية والسعر شفاف حسب نتيجة الشغل",
+          "الأدراج كانت تعلق وتطلع من مكانها والحين تفتح بسلاسة مع خصم 27%",
+          "شغل نظيف في مجاري الأدراج والدفع بعد التجربة"
+        ],
+        install: [
+          "فكوا وركبوا الدواليب بوزنية مضبوطة والسعر شفاف حسب نتيجة الشغل",
+          "ثبتوا الدواليب الطولية والأرفف بأمان واستفدنا من خصم 27%",
+          "خبرة 10 سنوات في التركيب والوزنية داخل جدة"
+        ],
+        dishwasher: [
+          "عدلوا مكان غسالة الصحون بدون تخريب والسعر شفاف حسب نتيجة الشغل",
+          "قصوا المقاس مضبوط وعالجوا الرطوبة تحت المجلى مع خصم 27%",
+          "شغل مرتب جداً في تعديل الدواليب في جدة"
+        ],
+        color: [
+          "جددوا واجهات المطبخ وغيروا اللون والسعر شفاف حسب نتيجة الشغل",
+          "مظهر المطبخ تغير بالكامل بدون تكلفة التغيير الكامل مع خصم 27%",
+          "إتقان ونظافة في تجديد الدواليب بجدة"
+        ]
+      };
+
+      const PRESETS = {
+        maintenance: {
+          docTitle: "صيانة ووزنية أبواب المطابخ بجدة | خصم 27%",
+          title: "فني متخصص في صيانة وتعديل دواليب المطابخ بجدة",
+          sub: "خبرة 10 سنوات داخل جدة والسعر شفاف على حسب نتيجة الشغل",
+          galleryTitle: "معرض أعمالنا (صيانة ووزنية المفصلات)",
+          banner: "رجّع مطبخك كالجديد والسعر شفاف على حسب نتيجة الشغل مع خصم 27%",
+          waMsg: "السلام عليكم عندي صيانة مفصلات وأبواب مطبخ في جدة والسعر شفاف حسب نتيجة الشغل مع خصم 27%",
+          order: ["maintenance", "dishwasher", "install", "drawers", "color"]
+        },
+        drawers: {
+          docTitle: "إصلاح وتغيير سحابات وأدراج المطابخ بجدة | خصم 27%",
+          title: "إصلاح وتغيير سحابات وأدراج المطابخ بجدة",
+          sub: "خبرة 10 سنوات في مجاري الأدراج والسعر شفاف على حسب نتيجة الشغل",
+          galleryTitle: "معرض أعمالنا (سحابات ومجاري الأدراج)",
+          banner: "نرجع الأدراج تفتح وتقفل بسلاسة والسعر شفاف حسب نتيجة الشغل مع خصم 27%",
+          waMsg: "السلام عليكم عندي سحابات وأدراج مطبخ تحتاج صيانة في جدة والسعر شفاف حسب نتيجة الشغل مع خصم 27%",
+          order: ["drawers", "maintenance", "install", "dishwasher", "color"]
+        },
+        install: {
+          docTitle: "فك وتركيب دواليب المطابخ بجدة | خصم 27%",
+          title: "فك وتركيب دواليب المطابخ بجدة",
+          sub: "خبرة 10 سنوات في التركيب والوزنية والسعر شفاف على حسب نتيجة الشغل",
+          galleryTitle: "معرض أعمالنا (فك وتركيب ووزنية المطابخ)",
+          banner: "نركب ونوزن مطبخك بدقة والسعر شفاف حسب نتيجة الشغل مع خصم 27%",
+          waMsg: "السلام عليكم أبغى فك وتركيب مطبخ في جدة والسعر شفاف حسب نتيجة الشغل مع خصم 27%",
+          order: ["install", "maintenance", "drawers", "dishwasher", "color"]
+        },
+        dishwasher: {
+          docTitle: "تعديل وقص دواليب غسالة الصحون بجدة | خصم 27%",
+          title: "تعديل وقص دواليب غسالة الصحون بجدة",
+          sub: "خبرة 10 سنوات في التعديل والسعر شفاف على حسب نتيجة الشغل",
+          galleryTitle: "معرض أعمالنا (تعديل الدواليب وغسالة الصحون)",
+          banner: "نعدل مكان غسالة الصحون بدون تخريب والسعر شفاف حسب نتيجة الشغل مع خصم 27%",
+          waMsg: "السلام عليكم عندي تعديل دولاب غسالة الصحون في جدة والسعر شفاف حسب نتيجة الشغل مع خصم 27%",
+          order: ["dishwasher", "install", "maintenance", "drawers", "color"]
+        },
+        color: {
+          docTitle: "تغيير لون وتجديد واجهات المطابخ بجدة | خصم 27%",
+          title: "تغيير لون وتجديد واجهات المطابخ بجدة",
+          sub: "خبرة 10 سنوات في التجديد والسعر شفاف على حسب نتيجة الشغل",
+          galleryTitle: "معرض أعمالنا (تغيير لون وتجديد الدواليب)",
+          banner: "جدد واجهة مطبخك والسعر شفاف على حسب نتيجة الشغل مع خصم 27%",
+          waMsg: "السلام عليكم أبغى تغيير لون وتجديد واجهة مطبخ في جدة والسعر شفاف حسب نتيجة الشغل مع خصم 27%",
+          order: ["color", "maintenance", "dishwasher", "install", "drawers"]
+        }
+      };
+
+      Object.keys(MEDIA_CONFIG).forEach(function(key) {
+        const img = document.getElementById("img-" + key);
+        if (img && MEDIA_CONFIG[key]) img.src = MEDIA_CONFIG[key];
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const rawIntent = (params.get("service") || params.get("q") || params.get("utm_term") || "").toLowerCase();
+
+      let currentKey = "maintenance";
+      if (rawIntent.includes("تركيب") || rawIntent.includes("install") || rawIntent.includes("فك")) currentKey = "install";
+      else if (rawIntent.includes("غسالة") || rawIntent.includes("dish")) currentKey = "dishwasher";
+      else if (rawIntent.includes("درج") || rawIntent.includes("سحاب") || rawIntent.includes("drawer")) currentKey = "drawers";
+      else if (rawIntent.includes("لون") || rawIntent.includes("color") || rawIntent.includes("تجديد")) currentKey = "color";
+
+      const selectEl = document.getElementById("serviceSelect");
+      const slider = document.getElementById("reviewsSlider");
+      const reviewsCard = document.getElementById("reviewsCard");
+
+      function buildReviewsHtml(key) {
+        const lines = REVIEW_LINES[key] || REVIEW_LINES.maintenance;
+        let html = "";
+        for (let i = 0; i < BASE_REVIEWS.length; i++) {
+          const item = BASE_REVIEWS[i];
+          const text = lines[i % lines.length];
+          html += '<div class="review-card">' +
+            '<div class="review-header">' +
+              '<div class="review-avatar"><img src="' + item.photo + '" alt="' + item.name + '" loading="lazy" decoding="async"></div>' +
+              '<div class="review-author"><strong>' + item.name + '</strong><span class="review-stars">★★★★★</span></div>' +
+            '</div>' +
+            '<p class="review-text">' + text + '</p>' +
+          '</div>';
+        }
+        return html;
+      }
+
+      function applyService(key) {
+        currentKey = PRESETS[key] ? key : "maintenance";
+        const preset = PRESETS[currentKey];
+        document.title = preset.docTitle;
+        if (selectEl && selectEl.value !== currentKey) selectEl.value = currentKey;
+
+        const heroTitle = document.getElementById("heroTitle");
+        const heroSub = document.getElementById("heroSub");
+        const galleryTitle = document.getElementById("galleryTitle");
+        const galleryBanner = document.getElementById("galleryBanner");
+        if (heroTitle) heroTitle.textContent = preset.title;
+        if (heroSub) heroSub.textContent = preset.sub;
+        if (galleryTitle) galleryTitle.textContent = preset.galleryTitle;
+        if (galleryBanner) galleryBanner.textContent = preset.banner;
+
+        const waUrl = "https://wa.me/" + PHONE_WA + "?text=" + encodeURIComponent(preset.waMsg);
+        ["waBtnTop", "waBtnBar"].forEach(function(id) {
+          const el = document.getElementById(id);
+          if (el) el.href = waUrl;
+        });
+
+        document.querySelectorAll("[data-wa-card]").forEach(function(link) {
+          const svc = link.getAttribute("data-wa-card");
+          const msg = (PRESETS[svc] && PRESETS[svc].waMsg) || preset.waMsg;
+          link.href = "https://wa.me/" + PHONE_WA + "?text=" + encodeURIComponent(msg);
+        });
+
+        const galleryCard = document.getElementById("galleryCard");
+        if (galleryCard && preset.order) {
+          const items = Array.from(galleryCard.querySelectorAll(".work-img-container"));
+          items.sort(function(a, b) {
+            const ia = preset.order.indexOf(a.getAttribute("data-service"));
+            const ib = preset.order.indexOf(b.getAttribute("data-service"));
+            return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+          });
+          items.forEach(function(el) { galleryCard.appendChild(el); });
+        }
+
+        if (slider) {
+          const oneSet = buildReviewsHtml(currentKey);
+          slider.innerHTML = oneSet + oneSet + oneSet;
+          const oneSetWidth = slider.scrollWidth / 3;
+          slider.scrollLeft = oneSetWidth;
+        }
+      }
+
+      if (selectEl) {
+        selectEl.addEventListener("change", function() {
+          applyService(selectEl.value);
+        });
+      }
+
+      let scrollBound = false;
+      function initSliderScroll() {
+        if (!slider || scrollBound) return;
+        scrollBound = true;
+        const cardStep = 292;
+        slider.addEventListener("scroll", function() {
+          const oneSetWidth = slider.scrollWidth / 3;
+          if (!oneSetWidth) return;
+          if (slider.scrollLeft <= cardStep) {
+            slider.scrollLeft += oneSetWidth;
+          } else if (slider.scrollLeft >= (oneSetWidth * 2) - cardStep) {
+            slider.scrollLeft -= oneSetWidth;
+          }
+        }, { passive: true });
+      }
+
+      applyService(currentKey);
+      if ("IntersectionObserver" in window && reviewsCard) {
+        const observer = new IntersectionObserver(function(entries, obs) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              initSliderScroll();
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "200px 0px" });
+        observer.observe(reviewsCard);
+      } else {
+        initSliderScroll();
+      }
+    })();
+  </script>
+
+</body>
+</html>
