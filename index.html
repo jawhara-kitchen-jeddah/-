@@ -58,6 +58,28 @@
     .offer-banner{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;text-align:center;padding:14px 14px 15px;border-radius:12px;margin-bottom:12px;font-weight:bold;font-size:15.5px;border:2px dashed #fde047;box-shadow:0 4px 12px rgba(220,38,38,0.25);line-height:1.65}
     .offer-banner span.pct{color:#fde047;font-size:19px;font-weight:900}
     .offer-date{display:block;font-size:15.5px;color:#fef08a;margin-top:6px;font-weight:800;line-height:1.65}
+    .offer-wa-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      margin-top:10px;
+      background:#16a34a;
+      color:#ffffff;
+      border:1.5px solid #bbf7d0;
+      border-radius:9px;
+      padding:8px 18px;
+      font-size:14px;
+      font-weight:900;
+      text-decoration:none;
+      box-shadow:0 3px 10px rgba(0,0,0,0.22);
+      cursor:pointer;
+      transition:transform 0.15s ease,background 0.15s ease;
+    }
+    .offer-wa-btn:active{
+      transform:scale(0.97);
+      background:#15803d;
+    }
 
     .trust-strip{
       background:#ffffff;
@@ -533,6 +555,7 @@
     <div class="offer-banner">
       🎁 عرض اليوم <span class="pct">خصم 27%</span> على <span id="offerServiceText">صيانة وتعديل دواليب المطابخ بجدة</span>
       <span class="offer-date" id="offerDateText">احجز خدمتك الآن واستفد من الخصم الحصري ينتهي العرض يوم الخميس — اتصل أو راسلنا واتساب لتثبيت الخصم باسمك حتى لو كان التنفيذ لاحقاً</span>
+      <a id="offerBannerWaBtn" class="offer-wa-btn" data-track="wa_offer_banner" href="https://wa.me/966543782319?text=السلام%20عليكم%20ورحمة%20الله%20وبركاته%20أرغب%20في%20حجز%20وتثبيت%20عرض%20خصم%2027%25%20من%20مربع%20العرض" target="_blank" rel="noopener">ثبت الخصم الآن عبر واتساب ←</a>
     </div>
 
     <div class="trust-strip">
@@ -872,10 +895,16 @@
         offerDateEl.innerHTML = 'احجز خدمتك الآن واستفد من الخصم الحصري ينتهي العرض يوم الخميس <span dir="ltr">' + thursdayDate + '</span> — اتصل أو راسلنا واتساب لتثبيت الخصم باسمك حتى لو كان التنفيذ لاحقاً';
       }
 
-      // تجهيز رسائل الواتساب لبطاقات الخدمات ومربع الخصم ومستطيل صورة العطل
+      // تجهيز رسائل الواتساب لبطاقات الخدمات ومربع الخصم ومربع العرض العلوي ومستطيل صورة العطل
       (function setupQuickWhatsAppLinks() {
         var baseMsg = "السلام عليكم ورحمة الله وبركاته عندي شغل صيانة وتعديل دواليب مطابخ";
         var offerTail = "وأرغب في حجز وتثبيت عرض خصم 27% باسمي للتنفيذ لاحقا داخل جدة";
+
+        var offerBannerBtn = document.getElementById("offerBannerWaBtn");
+        if (offerBannerBtn) {
+          var bannerMsg = baseMsg + "\nأرغب في حجز وتثبيت عرض اليوم خصم 27% من مربع العرض\nوأريد تحديد التكلفة حتى لو كان التنفيذ لاحقا داخل جدة";
+          offerBannerBtn.href = "https://wa.me/" + PHONE_WA + "?text=" + encodeURIComponent(bannerMsg);
+        }
 
         var waNote = document.getElementById("waNoteLink");
         if (waNote) {
@@ -969,6 +998,12 @@
         var waBtnBar = document.getElementById("waBtnBar");
         if (waBtnTop) waBtnTop.href = waUrl;
         if (waBtnBar) waBtnBar.href = waUrl;
+
+        var offerBannerBtnDyn = document.getElementById("offerBannerWaBtn");
+        if (offerBannerBtnDyn) {
+          var bannerDynMsg = "السلام عليكم ورحمة الله وبركاته عندي شغل " + preset.offerText + "\nأرغب في حجز وتثبيت عرض اليوم خصم 27% من مربع العرض\nوأريد تحديد التكلفة حتى لو كان التنفيذ لاحقا داخل جدة";
+          offerBannerBtnDyn.href = "https://wa.me/" + PHONE_WA + "?text=" + encodeURIComponent(bannerDynMsg);
+        }
 
         var galleryCard = document.getElementById("galleryCard");
         if (galleryCard) {
@@ -1349,7 +1384,7 @@
 
         requestCounter(TRACK_CFG.ns, camp + "-" + channel, true);
         requestCounter(TRACK_CFG.ns, camp + "-d-" + curKey + "-" + channel, true);
-        if (source === "wa_card" || source === "wa_note" || source === "wa_offer") {
+        if (source === "wa_card" || source === "wa_note" || source === "wa_offer" || source === "wa_offer_banner") {
           requestCounter(TRACK_CFG.ns, camp + "-wa-extra", true);
         }
         requestCounter(TRACK_CFG.ns, camp + (isRepeat ? "-rep" : "-uniq"), true);
