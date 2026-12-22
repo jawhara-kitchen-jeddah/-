@@ -7,7 +7,7 @@
   <link rel="preload" as="image" href="IMG-20261115-WA0034.jpg" fetchpriority="high">
   <script type="text/javascript">
     (function() {
-      if (localStorage.getItem("jj_kitchen_old_exclude") === "1") return;
+      if (localStorage.getItem("jj_kitchen_exclude") === "1" || localStorage.getItem("jj_kitchen_old_exclude") === "1") return;
       (function(c,l,a,r,i,t,y){
           c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
           t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -18,7 +18,7 @@
   <style>
     *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
     body{background:#f8fafc;color:#1e293b;line-height:1.5;padding-bottom:96px}
-    .header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;text-align:center;padding:20px 15px 24px}
+    .header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;text-align:center;padding:20px 15px 24px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
     .bismillah{font-size:13.5px;color:#fde047;margin-bottom:10px;line-height:1.8;font-weight:700;max-width:520px;margin-left:auto;margin-right:auto}
     h1{font-size:21px;margin-bottom:8px}
     .header p{font-size:14px;color:#cbd5e1}
@@ -101,6 +101,8 @@
     .btn-wa{background:#16a34a;color:#fff}
     .wa-wrap{display:flex;flex-direction:column;gap:6px}
     .wa-note{
+      display:block;
+      text-decoration:none;
       text-align:center;
       font-size:13px;
       font-weight:700;
@@ -108,8 +110,14 @@
       background:#f0fdf4;
       border:1px solid #bbf7d0;
       border-radius:9px;
-      padding:7px 10px;
+      padding:8px 10px;
       line-height:1.5;
+      cursor:pointer;
+      transition:transform 0.15s ease,background 0.15s ease;
+    }
+    .wa-note:active{
+      transform:scale(0.99);
+      background:#dcfce7;
     }
 
     .saving-banner{
@@ -127,22 +135,66 @@
 
     .card{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 2px 5px rgba(0,0,0,0.05)}
     .card h2{font-size:18px;color:#0f172a;margin-bottom:12px;border-right:4px solid #2563eb;padding-right:8px}
-    .item{display:flex;gap:10px;margin-bottom:12px;border-bottom:1px solid #f1f5f9;padding-bottom:10px}
-    .item:last-child{border:none;margin:0;padding:0}
-    .check{color:#16a34a;font-weight:bold;font-size:18px}
+    .item{
+      display:flex;
+      gap:10px;
+      margin-bottom:12px;
+      border-bottom:1px solid #f1f5f9;
+      padding-bottom:10px;
+      text-decoration:none;
+      color:inherit;
+      border-radius:9px;
+      transition:background 0.15s ease,transform 0.15s ease;
+    }
+    a.item{
+      padding:10px;
+      border:1px solid #e2e8f0;
+      border-right:3.5px solid #16a34a;
+      background:#f8fafc;
+      cursor:pointer;
+    }
+    a.item:active{
+      transform:scale(0.99);
+      background:#f0fdf4;
+    }
+    .item:last-child{margin-bottom:0}
+    a.item:last-child{border:1px solid #e2e8f0;border-right:3.5px solid #16a34a;margin:0;padding:10px}
+    .check{color:#16a34a;font-weight:bold;font-size:18px;flex-shrink:0}
     .item h3{font-size:15px;color:#1e293b;margin-bottom:3px}
     .item p{font-size:13px;color:#64748b}
+    .item-wa-cta{
+      display:inline-block;
+      margin-top:5px;
+      font-size:12px;
+      font-weight:800;
+      color:#15803d;
+    }
     .work-img-container {margin-bottom: 20px; text-align: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px;}
     .work-img-container:last-child {border: none; margin: 0; padding: 0;}
     .work-img-container img {width: 100%; max-height: 450px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 10px; background: #e2e8f0;}
-    .work-img-container p {font-size: 14px; color: #334155; font-weight: 500; margin-bottom: 8px; line-height: 1.7;}
+    .work-img-container p {font-size: 14px; color: #334155; font-weight: 500; margin-bottom: 10px; line-height: 1.7;}
+    .work-wa-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:#f0fdf4;
+      border:1px solid #86efac;
+      color:#166534;
+      font-size:13px;
+      font-weight:800;
+      padding:7px 14px;
+      border-radius:9px;
+      text-decoration:none;
+    }
+    .work-wa-btn:active{background:#dcfce7;transform:scale(0.99)}
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;text-align:center}
     .box strong{display:block;color:#0f172a;font-size:13px;margin-bottom:3px}
     .box span{font-size:11px;color:#64748b}
-    .box-discount{grid-column:1 / -1;background:#fef2f2;border:1px solid #fca5a5}
+    .box-discount{grid-column:1 / -1;background:#fef2f2;border:1px solid #fca5a5;display:block;text-decoration:none;cursor:pointer;transition:transform 0.15s ease}
+    .box-discount:active{transform:scale(0.99);background:#fee2e2}
     .box-discount strong{color:#b91c1c;font-size:14.5px}
-    .box-discount span{color:#7f1d1d;font-size:12px;font-weight:600}
+    .box-discount span{color:#7f1d1d;font-size:12px;font-weight:600;display:block}
     .defer-render{content-visibility:auto;contain-intrinsic-size:300px}
 
     .reviews-hint {
@@ -287,11 +339,184 @@
     .bar a{flex:1;padding:9px 6px;border-radius:9px;text-align:center;font-weight:bold;text-decoration:none;font-size:clamp(12px,3.4vw,14px);display:flex;align-items:center;justify-content:center;line-height:1.25}
     .bar .btn-call-title{font-size:clamp(12.5px,3.5vw,14.5px)}
     .bar .btn-call-num{font-size:clamp(11.5px,3.2vw,13px)}
+
+    /* اللوحة السرية المزدوجة للحملتين والبصمة */
+    .jj-modal{
+      display:none;
+      position:fixed;
+      inset:0;
+      z-index:2000;
+      background:rgba(15,23,42,0.92);
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      padding:14px;
+    }
+    .jj-modal.open{display:flex}
+    .jj-modal-card{
+      background:#ffffff;
+      border-radius:18px;
+      padding:16px 14px;
+      max-width:390px;
+      width:100%;
+      max-height:90vh;
+      overflow-y:auto;
+      text-align:center;
+      border:2px solid #0f4c5c;
+    }
+    .jj-modal-card h4{
+      color:#0f4c5c;
+      font-size:1.05rem;
+      font-weight:900;
+      margin-bottom:6px;
+    }
+    .jj-visit-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:6px;
+      margin:6px 0 10px;
+    }
+    .jj-visit-bar{
+      background:#f0fdfa;
+      border:1px solid #99f6e4;
+      border-radius:10px;
+      padding:6px 8px;
+      text-align:center;
+      font-size:0.75rem;
+      font-weight:800;
+      color:#083344;
+    }
+    .jj-visit-bar.old-v{
+      background:#eff6ff;
+      border-color:#93c5fd;
+      color:#1e3a8a;
+    }
+    .jj-big-num{
+      display:block;
+      font-size:1.25rem;
+      font-weight:900;
+      color:#0f172a;
+      margin-top:2px;
+    }
+    .jj-camp-box{
+      background:#f0fdf4;
+      border:1.5px solid #86efac;
+      border-radius:12px;
+      padding:10px;
+      margin-bottom:10px;
+      text-align:right;
+    }
+    .jj-camp-box.old{
+      background:#eff6ff;
+      border-color:#93c5fd;
+    }
+    .jj-camp-title{
+      font-size:0.88rem;
+      font-weight:900;
+      color:#166534;
+      margin-bottom:7px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .jj-camp-box.old .jj-camp-title{
+      color:#1e3a8a;
+    }
+    .jj-camp-tag{
+      font-size:0.68rem;
+      padding:2px 7px;
+      border-radius:99px;
+      background:#ffffff;
+      border:1px solid currentColor;
+    }
+    .jj-camp-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:6px;
+    }
+    .jj-camp-stat{
+      background:#ffffff;
+      border:1px solid #e2e8f0;
+      border-radius:9px;
+      padding:6px 7px;
+      text-align:center;
+    }
+    .jj-camp-stat small{
+      display:block;
+      font-size:0.7rem;
+      font-weight:800;
+      color:#475569;
+      margin-bottom:1px;
+    }
+    .jj-camp-stat span{
+      font-size:1.08rem;
+      font-weight:900;
+      color:#1e293b;
+    }
+    .jj-camp-extra{
+      margin-top:6px;
+      background:#ffffff;
+      border:1px dashed #86efac;
+      border-radius:8px;
+      padding:5px 8px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      font-size:0.73rem;
+      font-weight:800;
+      color:#166534;
+    }
+    .jj-camp-box.old .jj-camp-extra{
+      border-color:#93c5fd;
+      color:#1e3a8a;
+    }
+    .jj-fp-box{
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      border-radius:9px;
+      padding:6px 8px;
+      font-size:0.74rem;
+      font-weight:800;
+      color:#475569;
+      margin-bottom:8px;
+      direction:ltr;
+    }
+    .jj-st-box{
+      background:#f4f6f8;
+      padding:8px;
+      border-radius:10px;
+      font-size:0.8rem;
+      font-weight:800;
+      color:#1e293b;
+      margin-bottom:9px;
+    }
+    .jj-btn-full{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+      border:none;
+      border-radius:11px;
+      padding:11px 10px;
+      font-size:0.88rem;
+      font-weight:900;
+      color:#ffffff;
+      cursor:pointer;
+    }
+    .jj-btn-wa{background:#16a34a}
+    .jj-btn-teal{background:#0f4c5c}
+    .jj-btn-call{background:linear-gradient(135deg,#0284c7,#0369a1)}
+    .jj-btn-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:7px;
+      margin-top:7px;
+    }
   </style>
 </head>
 <body>
 
-  <div class="header">
+  <div class="header" id="secretTap">
     <div class="bismillah">بسم الله الرحمن الرحيم ﴿وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ وَسَتُرَدُّونَ إِلَى عَالِمِ الْغَيْبِ وَالشَّهَادَةِ فَيُنَبِّئُكُمْ بِمَا كُنْتُمْ تَعْمَلُونَ﴾ صدق الله العظيم</div>
     <h1 id="heroTitle">فني متخصص في صيانة وتعديل دواليب المطابخ بجدة</h1>
     <p id="heroSub">خدمة فورية متخصصة داخل جدة بقطع غيار أصلية وضمان دقة العمل</p>
@@ -317,13 +542,13 @@
     </div>
 
     <div class="actions">
-      <a href="tel:0543782319" class="btn btn-call btn-call-stack pulse-call">
+      <a href="tel:0543782319" class="btn btn-call btn-call-stack pulse-call" data-track="call_top">
         <span class="btn-call-title">اطلب الفني الآن</span>
         <span class="btn-call-num">0543782319</span>
       </a>
       <div class="wa-wrap">
-        <a id="waBtnTop" href="https://wa.me/966543782319?text=السلام%20عليكم%20ورحمة%20الله%20وبركاته%20عندي%20شغل%20صيانة%20وتعديل%20دواليب%20مطابخ%20وأريد%20الاستفادة%20من%20خصم%2027%25%20وتحديد%20التكلفة" class="btn btn-wa">احصل على التسعيرة واتساب</a>
-        <div class="wa-note">صور العطل وأرسله الآن لتعرف التكلفة النهائية قبل حضور الفني</div>
+        <a id="waBtnTop" data-track="wa_top" href="https://wa.me/966543782319?text=السلام%20عليكم%20ورحمة%20الله%20وبركاته%20عندي%20شغل%20صيانة%20وتعديل%20دواليب%20مطابخ%20وأريد%20الاستفادة%20من%20خصم%2027%25%20وتحديد%20التكلفة" class="btn btn-wa">احصل على التسعيرة واتساب</a>
+        <a id="waNoteLink" data-track="wa_note" href="https://wa.me/966543782319?text=السلام%20عليكم%20ورحمة%20الله%20وبركاته%20عندي%20شغل%20صيانة%20وتعديل%20دواليب%20مطابخ%20وأريد%20إرسال%20صورة%20العطل%20لمعرفة%20التكلفة%20النهائية%20والاستفادة%20من%20خصم%2027%25" target="_blank" rel="noopener" class="wa-note">صور العطل وأرسله الآن لتعرف التكلفة النهائية قبل حضور الفني</a>
       </div>
     </div>
 
@@ -332,77 +557,86 @@
       <div class="saving-banner" id="savingBanner">جدد مطبخك وأرجعه كالجديد بتكلفة بسيطة بدلاً من تغييره بالكامل</div>
 
       <div class="work-img-container" data-service="maintenance">
-        <a href="https://wa.me/966543782319?text=السلام%20عليكم%20أريد%20استفسار%20عن%20صيانة%20الأبواب%20ووزنية%20المفصلات" target="_blank">
+        <a data-track="wa_work" href="https://wa.me/966543782319?text=السلام%20عليكم%20أريد%20استفسار%20عن%20صيانة%20الأبواب%20ووزنية%20المفصلات%20وحجز%20عرض%20خصم%2027%25" target="_blank" rel="noopener">
           <img src="IMG-20261115-WA0034.jpg" alt="صيانة أبواب المطابخ وتغيير المفصلات" fetchpriority="high" decoding="async">
         </a>
         <p><strong>صيانة أبواب المطابخ ووزنية المفصلات:</strong> هل تعاني من ميلان الأبواب أو عدم إغلاقها بشكل محكم؟ لا داعي لاستبدال مطبخك بالكامل! نحن نعيد الحياة لأبواب مطبخك ونقوم بتركيب مفصلات هيدروليك أصلية وعالية الجودة تتحمل كثرة الاستخدام مع ضبط الميزان بدقة تامة لتغلق الأبواب بنعومة وسلاسة كأنها جديدة تماماً، تواصل معنا الآن واجعل مطبخك متناسقاً ومرتباً من جديد.</p>
+        <a class="work-wa-btn" data-track="wa_work" href="https://wa.me/966543782319?text=السلام%20عليكم%20أريد%20استفسار%20عن%20صيانة%20الأبواب%20ووزنية%20المفصلات%20وحجز%20عرض%20خصم%2027%25" target="_blank" rel="noopener">اطلب الخدمة عبر واتساب ←</a>
       </div>
 
       <div class="work-img-container" data-service="formica">
-        <a href="https://wa.me/966543782319?text=السلام%20عليكم%20أريد%20استفسار%20عن%20ترميم%20وتغيير%20الفورميكا%20التالفة%20أسفل%20المطبخ" target="_blank">
+        <a data-track="wa_work" href="https://wa.me/966543782319?text=السلام%20عليكم%20أريد%20استفسار%20عن%20ترميم%20وتغيير%20الفورميكا%20التالفة%20أسفل%20المطبخ%20وحجز%20عرض%20خصم%2027%25" target="_blank" rel="noopener">
           <img src="IMG-20261115-WA0033.jpg" alt="ترميم وتغيير الفورميكا التالفة" loading="lazy" decoding="async">
         </a>
         <p><strong>ترميم وتغيير الفورميكا التالفة أسفل المطبخ:</strong> تأثير المياه والرطوبة المتراكمة أسفل الأحواض يتسبب في تورم وتلف ألواح الخشب والفورميكا ويشوه المظهر العام؟ نحن نعالج الأسباب ونجدد الأجزاء المتضررة بالكامل ونستبدل الفورميكا بألواح جديدة معزولة وقوية ومقاومة للمياه لتعود متانة مطبخك وجماله كما كان، تواصل معنا فوراً لحل مشكلة الرطوبة والتلف بحرافية تامة.</p>
+        <a class="work-wa-btn" data-track="wa_work" href="https://wa.me/966543782319?text=السلام%20عليكم%20أريد%20استفسار%20عن%20ترميم%20وتغيير%20الفورميكا%20التالفة%20أسفل%20المطبخ%20وحجز%20عرض%20خصم%2027%25" target="_blank" rel="noopener">اطلب الخدمة عبر واتساب ←</a>
       </div>
 
       <div class="work-img-container" data-service="storage">
-        <a href="https://wa.me/966543782319?text=السلام%20عليكم%20أريد%20استفسار%20عن%20صيانة%20وتعديل%20دولاب%20التخزين%20والدواليب%20الواقفة" target="_blank">
+        <a data-track="wa_work" href="https://wa.me/966543782319?text=السلام%20عليكم%20أريد%20استفسار%20عن%20صيانة%20وتعديل%20دولاب%20التخزين%20والدواليب%20الواقفة%20وحجز%20عرض%20خصم%2027%25" target="_blank" rel="noopener">
           <img src="IMG-20261115-WA0031(1).jpg" alt="صيانة وتعديل دولاب التخزين" loading="lazy" decoding="async">
         </a>
         <p><strong>صيانة وتعديل دولاب التخزين والدواليب الواقفة:</strong> الدواليب الطولية ووحدات التخزين والشبك والأرفف الداخلية تحتاج لخبرة ودقة لضمان ثباتها وعدم هبوطها مع مرور الوقت، نحن نتولى تعديل وصيانة وتثبيت كافة الدواليب وإعادة ضبط أرففها ومفصلاتها لتعمل بكفاءة عالية وتحمل كافة أغراض المطبخ بأمان تام، تواصل معنا الان لتحصل على أفضل خدمة صيانة بجدة.</p>
+        <a class="work-wa-btn" data-track="wa_work" href="https://wa.me/966543782319?text=السلام%20عليكم%20أريد%20استفسار%20عن%20صيانة%20وتعديل%20دولاب%20التخزين%20والدواليب%20الواقفة%20وحجز%20عرض%20خصم%2027%25" target="_blank" rel="noopener">اطلب الخدمة عبر واتساب ←</a>
       </div>
 
       <div class="work-img-container" data-service="drawers">
-        <a href="https://wa.me/966543782319?text=السلام%20عليكم%20أريد%20استفسار%20عن%20تغيير%20السحابات%20ومجاري%20الأدراج" target="_blank">
+        <a data-track="wa_work" href="https://wa.me/966543782319?text=السلام%20عليكم%20أريد%20استفسار%20عن%20تغيير%20السحابات%20ومجاري%20الأدراج%20وحجز%20عرض%20خصم%2027%25" target="_blank" rel="noopener">
           <img src="IMG-20261115-WA0037.jpg" alt="تغيير سحابات ومجاري الأدراج" loading="lazy" decoding="async">
         </a>
         <p><strong>تغيير سحابات ومجاري الأدراج التالفة:</strong> هل أصبحت أدراج مطبخك ثقيلة في الحركة أو تصدر أصواتاً مزعجة وتخرج عن مسارها وتتعبك في الفتح والإغلاق؟ نقدم لك الحل الجذري باستبدال المجاري القديمة بسحابات رولمان بلي أصلية وقوية تتحمل أثقل الأوزان وتمنع الاحتكاك نهائياً لتستمتع بحركة سلسة ومريحة للغاية، اطلب الخدمة الآن ولا تأجل راحة مطبخك، ونقدم لكم أيضاً خدمات الصيانة الشاملة والمحترفة لجميع غرف النوم والسراير ودواليب المطابخ بأعلى جودة ودقة، مع عرض اليوم خصم 27% لفترة محدودة على كافة أعمال الصيانة والتركيب بجدة، تواصل معنا الآن لتحصل على أفضل خدمة متكاملة لمنزلك.</p>
+        <a class="work-wa-btn" data-track="wa_work" href="https://wa.me/966543782319?text=السلام%20عليكم%20أريد%20استفسار%20عن%20تغيير%20السحابات%20ومجاري%20الأدراج%20وحجز%20عرض%20خصم%2027%25" target="_blank" rel="noopener">اطلب الخدمة عبر واتساب ←</a>
       </div>
 
     </div>
 
-    <div class="card defer-render">
+    <div class="card defer-render" id="servicesCard">
       <h2>خدمات صيانة المطابخ المتاحة</h2>
-      
-      <div class="item">
+
+      <a class="item" data-track="wa_card" href="https://wa.me/966543782319" target="_blank" rel="noopener">
         <div class="check">✓</div>
         <div>
           <h3>تصليح واستبدال المفصلات الهيدروليك</h3>
           <p>علاج سقوط وارتخاء أبواب الدواليب وتركيب مفصلات هيدروليك أصلية ضد الصدأ مع ضبط ميزان الأبواب بدقة كاملة</p>
+          <span class="item-wa-cta">اضغط لإرسالها عبر واتساب ←</span>
         </div>
-      </div>
+      </a>
 
-      <div class="item">
+      <a class="item" data-track="wa_card" href="https://wa.me/966543782319" target="_blank" rel="noopener">
         <div class="check">✓</div>
         <div>
           <h3>تغيير سحابات ومسارات الأدراج الأصلية</h3>
           <p>استبدال مجاري وسحابات الأدراج التالفة بسحابات رولمان بلي قوية تتحمل الأوزان العالية مع نعومة تامة بالحركة</p>
+          <span class="item-wa-cta">اضغط لإرسالها عبر واتساب ←</span>
         </div>
-      </div>
+      </a>
 
-      <div class="item">
+      <a class="item" data-track="wa_card" href="https://wa.me/966543782319" target="_blank" rel="noopener">
         <div class="check">✓</div>
         <div>
           <h3>تعديل وقص الدواليب لغسالة الصحون</h3>
           <p>تجهيز وتعديل أماكن غسالات الصحون والميكرويف بدقة واحترافية عالية مع الحفاظ الكامل على شكل وديكور المطبخ</p>
+          <span class="item-wa-cta">اضغط لإرسالها عبر واتساب ←</span>
         </div>
-      </div>
+      </a>
 
-      <div class="item">
+      <a class="item" data-track="wa_card" href="https://wa.me/966543782319" target="_blank" rel="noopener">
         <div class="check">✓</div>
         <div>
           <h3>صيانة وترميم مطابخ الألمنيوم والخشب</h3>
           <p>معالجة أضرار الرطوبة وتآكل الألواح وتغيير القواعد التالفة أسفل الأحواض وتثبيت الأرفف الهابطة باحترافية</p>
+          <span class="item-wa-cta">اضغط لإرسالها عبر واتساب ←</span>
         </div>
-      </div>
+      </a>
 
-      <div class="item">
+      <a class="item" data-track="wa_card" href="https://wa.me/966543782319" target="_blank" rel="noopener">
         <div class="check">✓</div>
         <div>
           <h3>تبديل المقابض وتجديد إكسسوارات الدواليب</h3>
           <p>تركيب مسكات حديثة وسلال سحب داخلية ومساعدات رفع هيدروليك للأبواب العلوية لتجديد مظهر المطبخ بالكامل</p>
+          <span class="item-wa-cta">اضغط لإرسالها عبر واتساب ←</span>
         </div>
-      </div>
+      </a>
 
     </div>
 
@@ -474,10 +708,11 @@
           <strong>أسعار مناسبة</strong>
           <span>وضوح كامل في السعر قبل البدء</span>
         </div>
-        <div class="box box-discount">
+        <a id="discountBoxLink" data-track="wa_offer" href="https://wa.me/966543782319" target="_blank" rel="noopener" class="box box-discount">
           <strong>خصم اليوم 27% لفترة محدودة</strong>
           <span>خصم حقيقي على جميع أعمال صيانة وتعديل دواليب المطابخ مع إمكانية تثبيت الخصم عند الحجز</span>
-        </div>
+          <span class="item-wa-cta" style="color:#b91c1c;">اضغط لحجز الخصم عبر واتساب ←</span>
+        </a>
       </div>
     </div>
 
@@ -486,43 +721,188 @@
       <div class="reviews-hint">
         <span>اسحب في أي اتجاه ⇄</span>
       </div>
-      
+
       <div class="reviews-slider" id="reviewsSlider"></div>
     </div>
 
   </div>
 
   <div class="bar">
-    <a href="tel:0543782319" class="btn-call btn-call-stack pulse-call">
+    <a href="tel:0543782319" class="btn-call btn-call-stack pulse-call" data-track="call_dock">
       <span class="btn-call-title">اطلب الفني الآن</span>
       <span class="btn-call-num">0543782319</span>
     </a>
-    <a id="waBtnBar" href="https://wa.me/966543782319?text=السلام%20عليكم%20ورحمة%20الله%20وبركاته%20عندي%20شغل%20صيانة%20وتعديل%20دواليب%20مطابخ%20وأريد%20الاستفادة%20من%20خصم%2027%25%20وتحديد%20التكلفة" class="btn-wa">احصل على التسعيرة واتساب</a>
+    <a id="waBtnBar" data-track="wa_dock" href="https://wa.me/966543782319?text=السلام%20عليكم%20ورحمة%20الله%20وبركاته%20عندي%20شغل%20صيانة%20وتعديل%20دواليب%20مطابخ%20وأريد%20الاستفادة%20من%20خصم%2027%25%20وتحديد%20التكلفة" class="btn-wa">احصل على التسعيرة واتساب</a>
   </div>
 
-  <script>
+  <!-- اللوحة السرية المزدوجة للحملتين والبصمة -->
+  <div class="jj-modal" id="secModal">
+    <div class="jj-modal-card">
+      <h4>لوحة متابعة الحملات</h4>
+
+      <div class="jj-visit-grid">
+        <div class="jj-visit-bar">
+          <span>زوار الجديدة اليوم</span>
+          <span class="jj-big-num" id="dailyNewNum">...</span>
+        </div>
+        <div class="jj-visit-bar old-v">
+          <span>زوار القديمة اليوم</span>
+          <span class="jj-big-num" id="dailyOldNum">0</span>
+        </div>
+      </div>
+
+      <!-- القسم العلوي: حملة الصيانة الجديدة -->
+      <div class="jj-camp-box">
+        <div class="jj-camp-title">
+          <span>حملة الصيانة الجديدة</span>
+          <span class="jj-camp-tag">الموقع الأول</span>
+        </div>
+        <div class="jj-camp-grid">
+          <div class="jj-camp-stat"><small>اتصال اليوم</small><span id="newCallDay">...</span></div>
+          <div class="jj-camp-stat"><small>إجمالي الاتصال</small><span id="newCallTot">...</span></div>
+          <div class="jj-camp-stat"><small>واتساب اليوم</small><span id="newWaDay">...</span></div>
+          <div class="jj-camp-stat"><small>إجمالي الواتساب</small><span id="newWaTot">...</span></div>
+          <div class="jj-camp-stat"><small>أجهزة فريدة بالبصمة</small><span id="newUniq">...</span></div>
+          <div class="jj-camp-stat"><small>ضغطات مكررة</small><span id="newRep">...</span></div>
+        </div>
+        <div class="jj-camp-extra">
+          <span>منها ضغطات البطاقات وشريط الدقيقتين</span>
+          <strong id="newWaExtra">...</strong>
+        </div>
+      </div>
+
+      <!-- القسم السفلي: حملة الصيانة القديمة -->
+      <div class="jj-camp-box old">
+        <div class="jj-camp-title">
+          <span>حملة الصيانة القديمة</span>
+          <span class="jj-camp-tag">هذا الموقع</span>
+        </div>
+        <div class="jj-camp-grid">
+          <div class="jj-camp-stat"><small>اتصال اليوم</small><span id="oldCallDay">...</span></div>
+          <div class="jj-camp-stat"><small>إجمالي الاتصال</small><span id="oldCallTot">...</span></div>
+          <div class="jj-camp-stat"><small>واتساب اليوم</small><span id="oldWaDay">...</span></div>
+          <div class="jj-camp-stat"><small>إجمالي الواتساب</small><span id="oldWaTot">...</span></div>
+          <div class="jj-camp-stat"><small>أجهزة فريدة بالبصمة</small><span id="oldUniq">...</span></div>
+          <div class="jj-camp-stat"><small>ضغطات مكررة</small><span id="oldRep">...</span></div>
+        </div>
+        <div class="jj-camp-extra">
+          <span>منها ضغطات البطاقات والعرض وصورة العطل</span>
+          <strong id="oldWaExtra">...</strong>
+        </div>
+      </div>
+
+      <div class="jj-fp-box" id="myFpBox">fp: ...</div>
+      <div class="jj-st-box" id="exStat">حالة جهازك غير مستبعد</div>
+      <button type="button" class="jj-btn-full jj-btn-wa" id="exToggle">استبعاد جهازي من العد</button>
+      <div class="jj-btn-row">
+        <button type="button" class="jj-btn-full jj-btn-teal" id="secRefresh">تحديث الأرقام</button>
+        <button type="button" class="jj-btn-full jj-btn-call" id="secClose">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script data-cfasync="false">
     (function() {
-      const PHONE_WA = "966543782319";
+      var PHONE_WA = "966543782319";
+
+      // ==========================================
+      // إعدادات التتبع والربط الموحد مع الموقع الأول
+      // ==========================================
+      var TRACK_CFG = {
+        campaign: "old", // هذا الكود يسجل في قسم حملة الصيانة القديمة
+        ns: "jj-kitchens-track-2026", // نفس المساحة الموحدة لقراءة الحملتين معا
+        cfWorkerUrl: "", // يوضع رابط كلاود فلير ووركر هنا لاحقا للحفظ والحظر المركزي
+        waPhone: PHONE_WA
+      };
+
+      var GADS_CONFIG = {
+        id: "",        // يضاف هنا معرف تتبع إعلانات جوجل بعد استخراجه
+        callLabel: "", // يضاف هنا رمز تحويل الاتصال
+        waLabel: ""    // يضاف هنا رمز تحويل الواتساب
+      };
+
+      (function initGads() {
+        if (!GADS_CONFIG.id) return;
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GADS_CONFIG.id);
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function() { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", GADS_CONFIG.id);
+      })();
+
+      function reportGadsConversion(channel) {
+        if (!GADS_CONFIG.id || typeof window.gtag !== "function") return;
+        var label = channel === "call" ? GADS_CONFIG.callLabel : GADS_CONFIG.waLabel;
+        if (!label) return;
+        window.gtag("event", "conversion", {
+          send_to: GADS_CONFIG.id + "/" + label
+        });
+      }
+
+      // توحيد التوقيت مع المملكة العربية السعودية
+      function getRiyadhNow() {
+        return new Date(Date.now() + 3 * 3600000);
+      }
+
+      function getRiyadhDateKey() {
+        var r = getRiyadhNow();
+        var y = r.getUTCFullYear();
+        var m = String(r.getUTCMonth() + 1).padStart(2, "0");
+        var d = String(r.getUTCDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
 
       function getNextThursdayDate() {
-        const now = new Date();
-        const day = now.getDay();
-        const daysUntilThursday = (4 - day + 7) % 7;
-        const target = new Date(now);
-        target.setDate(now.getDate() + daysUntilThursday);
-        const year = target.getFullYear();
-        const month = String(target.getMonth() + 1).padStart(2, "0");
-        const d = String(target.getDate()).padStart(2, "0");
+        var r = getRiyadhNow();
+        var day = r.getUTCDay();
+        var daysUntilThursday = (4 - day + 7) % 7;
+        var target = new Date(Date.UTC(r.getUTCFullYear(), r.getUTCMonth(), r.getUTCDate() + daysUntilThursday));
+        var year = target.getUTCFullYear();
+        var month = String(target.getUTCMonth() + 1).padStart(2, "0");
+        var d = String(target.getUTCDate()).padStart(2, "0");
         return year + "/" + month + "/" + d;
       }
 
-      const offerDateEl = document.getElementById("offerDateText");
+      var offerDateEl = document.getElementById("offerDateText");
       if (offerDateEl) {
-        const thursdayDate = getNextThursdayDate();
+        var thursdayDate = getNextThursdayDate();
         offerDateEl.innerHTML = 'احجز خدمتك الآن واستفد من الخصم الحصري ينتهي العرض يوم الخميس <span dir="ltr">' + thursdayDate + '</span> — اتصل أو راسلنا واتساب لتثبيت الخصم باسمك حتى لو كان التنفيذ لاحقاً';
       }
 
-      const SEARCH_PRESETS = {
+      // تجهيز رسائل الواتساب لبطاقات الخدمات ومربع الخصم ومستطيل صورة العطل
+      (function setupQuickWhatsAppLinks() {
+        var baseMsg = "السلام عليكم ورحمة الله وبركاته عندي شغل صيانة وتعديل دواليب مطابخ";
+        var offerTail = "وأرغب في حجز وتثبيت عرض خصم 27% باسمي للتنفيذ لاحقا داخل جدة";
+
+        var waNote = document.getElementById("waNoteLink");
+        if (waNote) {
+          var noteMsg = baseMsg + "\nأرغب في إرسال صورة العطل لمعرفة التكلفة النهائية قبل حضور الفني\n" + offerTail;
+          waNote.href = "https://wa.me/" + PHONE_WA + "?text=" + encodeURIComponent(noteMsg);
+        }
+
+        var discountBox = document.getElementById("discountBoxLink");
+        if (discountBox) {
+          var offerMsg = baseMsg + "\nأرغب في الاستفادة من عرض اليوم خصم 27% وتحديد التكلفة\n" + offerTail;
+          discountBox.href = "https://wa.me/" + PHONE_WA + "?text=" + encodeURIComponent(offerMsg);
+        }
+
+        document.querySelectorAll('#servicesCard a.item[data-track="wa_card"]').forEach(function(card) {
+          var h3 = card.querySelector("h3");
+          var p = card.querySelector("p");
+          var title = h3 ? h3.textContent.trim() : "";
+          var desc = p ? p.textContent.trim() : "";
+          var msg = baseMsg
+            + (title ? "\nالخدمة المطلوبة: " + title : "")
+            + (desc ? "\n" + desc : "")
+            + "\n" + offerTail;
+          card.href = "https://wa.me/" + PHONE_WA + "?text=" + encodeURIComponent(msg);
+        });
+      })();
+
+      var SEARCH_PRESETS = {
         maintenance: {
           title: "فني متخصص في صيانة وتعديل دواليب المطابخ بجدة",
           sub: "خدمة فورية متخصصة داخل جدة بقطع غيار أصلية وضمان دقة العمل",
@@ -554,8 +934,8 @@
       };
 
       function detectServiceFromSearch() {
-        const params = new URLSearchParams(window.location.search);
-        const raw = [
+        var params = new URLSearchParams(window.location.search);
+        var raw = [
           params.get("s"),
           params.get("service"),
           params.get("q"),
@@ -572,27 +952,27 @@
         return "maintenance";
       }
 
-      const activeKey = detectServiceFromSearch();
-      const preset = SEARCH_PRESETS[activeKey] || SEARCH_PRESETS.maintenance;
+      var activeKey = detectServiceFromSearch();
+      var preset = SEARCH_PRESETS[activeKey] || SEARCH_PRESETS.maintenance;
 
       if (activeKey !== "maintenance") {
         document.title = preset.title + " | خصم 27%";
-        const heroTitle = document.getElementById("heroTitle");
-        const heroSub = document.getElementById("heroSub");
-        const offerServiceText = document.getElementById("offerServiceText");
+        var heroTitle = document.getElementById("heroTitle");
+        var heroSub = document.getElementById("heroSub");
+        var offerServiceText = document.getElementById("offerServiceText");
         if (heroTitle) heroTitle.textContent = preset.title;
         if (heroSub) heroSub.textContent = preset.sub;
         if (offerServiceText) offerServiceText.textContent = preset.offerText;
 
-        const waUrl = "https://wa.me/" + PHONE_WA + "?text=" + encodeURIComponent(preset.waMsg);
-        const waBtnTop = document.getElementById("waBtnTop");
-        const waBtnBar = document.getElementById("waBtnBar");
+        var waUrl = "https://wa.me/" + PHONE_WA + "?text=" + encodeURIComponent(preset.waMsg);
+        var waBtnTop = document.getElementById("waBtnTop");
+        var waBtnBar = document.getElementById("waBtnBar");
         if (waBtnTop) waBtnTop.href = waUrl;
         if (waBtnBar) waBtnBar.href = waUrl;
 
-        const galleryCard = document.getElementById("galleryCard");
+        var galleryCard = document.getElementById("galleryCard");
         if (galleryCard) {
-          const items = Array.from(galleryCard.querySelectorAll(".work-img-container"));
+          var items = Array.prototype.slice.call(galleryCard.querySelectorAll(".work-img-container"));
           items.sort(function(a, b) {
             return preset.order.indexOf(a.getAttribute("data-service")) - preset.order.indexOf(b.getAttribute("data-service"));
           });
@@ -600,7 +980,7 @@
         }
       }
 
-      const reviewsData = [
+      var reviewsData = [
         {
           name: "سعيد الغامدي",
           photo: "https://randomuser.me/api/portraits/men/1.jpg",
@@ -753,16 +1133,16 @@
         }
       ];
 
-      const slider = document.getElementById("reviewsSlider");
-      const reviewsCard = document.getElementById("reviewsCard");
-      let reviewsRendered = false;
+      var slider = document.getElementById("reviewsSlider");
+      var reviewsCard = document.getElementById("reviewsCard");
+      var reviewsRendered = false;
 
       function renderReviews() {
         if (!slider || reviewsRendered) return;
         reviewsRendered = true;
-        let html = "";
-        for (let i = 0; i < reviewsData.length; i++) {
-          const item = reviewsData[i];
+        var html = "";
+        for (var i = 0; i < reviewsData.length; i++) {
+          var item = reviewsData[i];
           html += '<div class="review-card">' +
             '<div class="review-header">' +
               '<div class="review-avatar"><img src="' + item.photo + '" alt="' + item.name + '" loading="lazy" decoding="async"></div>' +
@@ -773,8 +1153,8 @@
         }
         slider.innerHTML = html + html + html;
 
-        const cardStep = 292;
-        const oneSetWidth = slider.scrollWidth / 3;
+        var cardStep = 292;
+        var oneSetWidth = slider.scrollWidth / 3;
         slider.scrollLeft = oneSetWidth;
 
         slider.addEventListener("scroll", function() {
@@ -787,7 +1167,7 @@
       }
 
       if ("IntersectionObserver" in window && reviewsCard) {
-        const observer = new IntersectionObserver(function(entries, obs) {
+        var observer = new IntersectionObserver(function(entries, obs) {
           entries.forEach(function(entry) {
             if (entry.isIntersecting) {
               renderReviews();
@@ -799,6 +1179,276 @@
       } else {
         renderReviews();
       }
+
+      // ==========================================
+      // العداد السري للحملتين مع بصمة الجهاز
+      // ==========================================
+      var EX_K = "jj_kitchen_exclude";
+      var EX_K_OLD = "jj_kitchen_old_exclude";
+      var LOC_DAY_D = "jj_kitchen_old_day_date";
+      var LOC_DAY_C = "jj_kitchen_old_day_cnt";
+      var NS_DAY_NEW = "jj-kitchens-daily-2026";
+      var NS_DAY_OLD = "jj-kitchens-old-daily-2026";
+
+      function isEx() {
+        return localStorage.getItem(EX_K) === "1" || localStorage.getItem(EX_K_OLD) === "1";
+      }
+
+      function getDeviceFingerprint() {
+        try {
+          var saved = localStorage.getItem("jj_fp_id");
+          if (saved) return saved;
+        } catch (e) {}
+        var parts = [
+          navigator.userAgent || "",
+          navigator.language || "",
+          (screen.width || 0) + "x" + (screen.height || 0),
+          screen.colorDepth || 0,
+          window.devicePixelRatio || 1,
+          navigator.hardwareConcurrency || 0,
+          navigator.maxTouchPoints || 0
+        ];
+        try {
+          parts.push(Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+        } catch (e) {}
+        try {
+          var c = document.createElement("canvas");
+          c.width = 160;
+          c.height = 40;
+          var ctx = c.getContext("2d");
+          if (ctx) {
+            ctx.textBaseline = "top";
+            ctx.font = "14px Arial";
+            ctx.fillStyle = "#0f4c5c";
+            ctx.fillText("JJ-FP-2026", 4, 4);
+            parts.push(c.toDataURL().slice(-64));
+          }
+        } catch (e) {}
+        var str = parts.join("|");
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = (h + (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24)) >>> 0;
+        }
+        var fp = "fp_" + h.toString(16);
+        try { localStorage.setItem("jj_fp_id", fp); } catch (e) {}
+        return fp;
+      }
+
+      var myDeviceFp = getDeviceFingerprint();
+
+      function updateDailyUI(oldCnt) {
+        document.getElementById("dailyOldNum").textContent = oldCnt;
+        document.getElementById("myFpBox").textContent = "fp: " + myDeviceFp;
+        document.getElementById("exStat").textContent = isEx() ? "جهازك مستبعد حاليا ولا يحسب زياراتك أو ضغطاتك" : "جهازك غير مستبعد";
+        document.getElementById("exToggle").textContent = isEx() ? "إلغاء استبعاد جهازي" : "استبعاد جهازي من العد";
+      }
+
+      function requestCounter(ns, key, shouldIncrement, cb) {
+        var action = shouldIncrement ? "hit" : "get";
+        var primaryUrl = "https://abacus.jasoncameron.dev/" + action + "/" + ns + "/" + key + "?_=" + Date.now();
+        fetch(primaryUrl, { cache: "no-store", keepalive: true })
+          .then(function(r) {
+            if (r.status === 404 && !shouldIncrement) return { value: 0 };
+            if (!r.ok) throw new Error("track_primary_err");
+            return r.json();
+          })
+          .then(function(d) {
+            var val = (d && typeof d.value === "number") ? d.value : 0;
+            if (cb) cb(val);
+          })
+          .catch(function() {
+            var backupUrl = shouldIncrement
+              ? "https://api.counterapi.dev/v1/" + ns + "/" + key + "/up?_=" + Date.now()
+              : "https://api.counterapi.dev/v1/" + ns + "/" + key + "?_=" + Date.now();
+            fetch(backupUrl, { cache: "no-store", keepalive: true })
+              .then(function(r) {
+                if ((r.status === 404 || r.status === 400) && !shouldIncrement) return { count: 0 };
+                return r.json();
+              })
+              .then(function(d) {
+                var val = (d && typeof d.count === "number") ? d.count : 0;
+                if (cb) cb(val);
+              })
+              .catch(function() {
+                if (cb) cb(0);
+              });
+          });
+      }
+
+      function syncOldDailyCounter(shouldIncrement) {
+        var curKey = getRiyadhDateKey();
+        if (localStorage.getItem(LOC_DAY_D) !== curKey) {
+          localStorage.setItem(LOC_DAY_D, curKey);
+          localStorage.setItem(LOC_DAY_C, "0");
+        }
+        var savedDay = parseInt(localStorage.getItem(LOC_DAY_C) || "0", 10);
+        requestCounter(NS_DAY_OLD, "d-" + curKey, shouldIncrement, function(dc) {
+          var finalVal = dc > 0 ? dc : savedDay;
+          localStorage.setItem(LOC_DAY_C, String(finalVal));
+          updateDailyUI(finalVal);
+        });
+      }
+
+      function syncNewDailyCounterReadOnly() {
+        var curKey = getRiyadhDateKey();
+        var el = document.getElementById("dailyNewNum");
+        if (el) el.textContent = "...";
+        requestCounter(NS_DAY_NEW, "d-" + curKey, false, function(dc) {
+          if (el) el.textContent = dc;
+        });
+      }
+
+      function sendToCloudflare(payload) {
+        if (!TRACK_CFG.cfWorkerUrl) return;
+        try {
+          var body = JSON.stringify(payload);
+          if (navigator.sendBeacon) {
+            var blob = new Blob([body], { type: "application/json" });
+            navigator.sendBeacon(TRACK_CFG.cfWorkerUrl, blob);
+            return;
+          }
+          fetch(TRACK_CFG.cfWorkerUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: body,
+            keepalive: true
+          }).catch(function() {});
+        } catch (e) {}
+      }
+
+      var lastTapBySource = {};
+      function recordInteraction(channel, source) {
+        var now = Date.now();
+        if (lastTapBySource[source] && now - lastTapBySource[source] < 1000) return;
+        lastTapBySource[source] = now;
+
+        // تثبيت حجز عرض 27% محليا للعميل
+        try {
+          var HOLD_KEY = "jj_offer_27_hold";
+          if (!localStorage.getItem(HOLD_KEY)) {
+            localStorage.setItem(HOLD_KEY, JSON.stringify({
+              discount: 27,
+              channel: channel,
+              source: source,
+              lockedAt: new Date().toISOString()
+            }));
+          }
+        } catch (e) {}
+
+        if (isEx()) return;
+
+        var curKey = getRiyadhDateKey();
+        var camp = TRACK_CFG.campaign;
+        var fpKey = "jj_fp_clicked_" + camp;
+        var isRepeat = false;
+        try {
+          isRepeat = localStorage.getItem(fpKey) === "1";
+          localStorage.setItem(fpKey, "1");
+        } catch (e) {}
+
+        requestCounter(TRACK_CFG.ns, camp + "-" + channel, true);
+        requestCounter(TRACK_CFG.ns, camp + "-d-" + curKey + "-" + channel, true);
+        if (source === "wa_card" || source === "wa_note" || source === "wa_offer") {
+          requestCounter(TRACK_CFG.ns, camp + "-wa-extra", true);
+        }
+        requestCounter(TRACK_CFG.ns, camp + (isRepeat ? "-rep" : "-uniq"), true);
+
+        sendToCloudflare({
+          campaign: camp,
+          channel: channel,
+          source: source,
+          fp: myDeviceFp,
+          isRepeat: isRepeat,
+          page: window.location.href,
+          ts: now
+        });
+
+        reportGadsConversion(channel);
+      }
+
+      // رصد جميع ضغطات الاتصال والواتساب في الصفحة
+      document.addEventListener("click", function(e) {
+        if (e.defaultPrevented) return;
+        var a = e.target.closest ? e.target.closest("a") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("tel:") === 0) {
+          recordInteraction("call", a.getAttribute("data-track") || "call_other");
+        } else if (href.indexOf("wa.me") !== -1) {
+          recordInteraction("wa", a.getAttribute("data-track") || "wa_other");
+        }
+      }, false);
+
+      function refreshCampaignPanel() {
+        var curKey = getRiyadhDateKey();
+        var fields = [
+          { id: "newCallDay", key: "new-d-" + curKey + "-call" },
+          { id: "newCallTot", key: "new-call" },
+          { id: "newWaDay", key: "new-d-" + curKey + "-wa" },
+          { id: "newWaTot", key: "new-wa" },
+          { id: "newWaExtra", key: "new-wa-extra" },
+          { id: "newUniq", key: "new-uniq" },
+          { id: "newRep", key: "new-rep" },
+          { id: "oldCallDay", key: "old-d-" + curKey + "-call" },
+          { id: "oldCallTot", key: "old-call" },
+          { id: "oldWaDay", key: "old-d-" + curKey + "-wa" },
+          { id: "oldWaTot", key: "old-wa" },
+          { id: "oldWaExtra", key: "old-wa-extra" },
+          { id: "oldUniq", key: "old-uniq" },
+          { id: "oldRep", key: "old-rep" }
+        ];
+        fields.forEach(function(item) {
+          var el = document.getElementById(item.id);
+          if (el) el.textContent = "...";
+          requestCounter(TRACK_CFG.ns, item.key, false, function(val) {
+            if (el) el.textContent = val;
+          });
+        });
+      }
+
+      syncOldDailyCounter(!isEx());
+
+      var taps = 0, tmr;
+      document.getElementById("secretTap").onclick = function() {
+        taps++;
+        clearTimeout(tmr);
+        tmr = setTimeout(function() { taps = 0; }, 1600);
+        if (taps >= 5) {
+          taps = 0;
+          var todayKey = getRiyadhDateKey();
+          if (localStorage.getItem(LOC_DAY_D) !== todayKey) {
+            localStorage.setItem(LOC_DAY_D, todayKey);
+            localStorage.setItem(LOC_DAY_C, "0");
+          }
+          updateDailyUI(parseInt(localStorage.getItem(LOC_DAY_C) || "0", 10));
+          document.getElementById("secModal").classList.add("open");
+          syncNewDailyCounterReadOnly();
+          syncOldDailyCounter(false);
+          refreshCampaignPanel();
+        }
+      };
+
+      document.getElementById("exToggle").onclick = function() {
+        if (isEx()) {
+          localStorage.removeItem(EX_K);
+          localStorage.removeItem(EX_K_OLD);
+        } else {
+          localStorage.setItem(EX_K, "1");
+          localStorage.setItem(EX_K_OLD, "1");
+        }
+        updateDailyUI(parseInt(localStorage.getItem(LOC_DAY_C) || "0", 10));
+      };
+
+      document.getElementById("secRefresh").onclick = function() {
+        syncNewDailyCounterReadOnly();
+        syncOldDailyCounter(false);
+        refreshCampaignPanel();
+      };
+
+      document.getElementById("secClose").onclick = function() {
+        document.getElementById("secModal").classList.remove("open");
+      };
     })();
   </script>
 
