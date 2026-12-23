@@ -5,14 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>فني متخصص في صيانة وتعديل دواليب المطابخ بجدة | خصم 27%</title>
   <link rel="preload" as="image" href="IMG-20261115-WA0034.jpg" fetchpriority="high">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18555495037"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-18555495037');
+  </script>
   <script type="text/javascript">
     (function() {
       if (localStorage.getItem("jj_kitchen_exclude") === "1" || localStorage.getItem("jj_kitchen_old_exclude") === "1") return;
-      (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "zb580d1jqc");
+      setTimeout(function() {
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "zb580d1jqc");
+      }, 2000);
     })();
   </script>
   <style>
@@ -787,6 +796,8 @@
           <div class="jj-camp-stat"><small>إجمالي الواتساب</small><span id="newWaTot">...</span></div>
           <div class="jj-camp-stat"><small>أجهزة فريدة بالبصمة</small><span id="newUniq">...</span></div>
           <div class="jj-camp-stat"><small>ضغطات مكررة</small><span id="newRep">...</span></div>
+          <div class="jj-camp-stat"><small>خرجوا بدون تواصل اليوم</small><span id="newNoActionDay">...</span></div>
+          <div class="jj-camp-stat"><small>زر العرض الكحلي</small><span id="newWaPromo">...</span></div>
         </div>
         <div class="jj-camp-extra">
           <span>منها ضغطات البطاقات وشريط الدقيقتين</span>
@@ -807,6 +818,8 @@
           <div class="jj-camp-stat"><small>إجمالي الواتساب</small><span id="oldWaTot">...</span></div>
           <div class="jj-camp-stat"><small>أجهزة فريدة بالبصمة</small><span id="oldUniq">...</span></div>
           <div class="jj-camp-stat"><small>ضغطات مكررة</small><span id="oldRep">...</span></div>
+          <div class="jj-camp-stat"><small>خرجوا بدون تواصل اليوم</small><span id="oldNoActionDay">...</span></div>
+          <div class="jj-camp-stat"><small>زر مربع العرض</small><span id="oldWaPromo">...</span></div>
         </div>
         <div class="jj-camp-extra">
           <span>منها ضغطات البطاقات والعرض وصورة العطل</span>
@@ -839,29 +852,20 @@
       };
 
       var GADS_CONFIG = {
-        id: "",        // يضاف هنا معرف تتبع إعلانات جوجل بعد استخراجه
-        callLabel: "", // يضاف هنا رمز تحويل الاتصال
-        waLabel: ""    // يضاف هنا رمز تحويل الواتساب
+        id: "AW-18555495037",
+        callLabel: "MrWUCNi5rdMdEP3E-Y9F",
+        waLabel: "xYIPCNu5rdMdEP3E-Y9F"
       };
-
-      (function initGads() {
-        if (!GADS_CONFIG.id) return;
-        var s = document.createElement("script");
-        s.async = true;
-        s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GADS_CONFIG.id);
-        document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function() { window.dataLayer.push(arguments); };
-        window.gtag("js", new Date());
-        window.gtag("config", GADS_CONFIG.id);
-      })();
 
       function reportGadsConversion(channel) {
         if (!GADS_CONFIG.id || typeof window.gtag !== "function") return;
         var label = channel === "call" ? GADS_CONFIG.callLabel : GADS_CONFIG.waLabel;
         if (!label) return;
         window.gtag("event", "conversion", {
-          send_to: GADS_CONFIG.id + "/" + label
+          send_to: GADS_CONFIG.id + "/" + label,
+          value: 1.0,
+          currency: "SAR",
+          transport_type: "beacon"
         });
       }
 
@@ -1225,6 +1229,24 @@
       var NS_DAY_NEW = "jj-kitchens-daily-2026";
       var NS_DAY_OLD = "jj-kitchens-old-daily-2026";
 
+      var panelState = {
+        newVisits: 0,
+        newCallDay: 0,
+        newWaDay: 0,
+        oldVisits: 0,
+        oldCallDay: 0,
+        oldWaDay: 0
+      };
+
+      function updateNoActionUI() {
+        var newNo = Math.max(0, panelState.newVisits - (panelState.newCallDay + panelState.newWaDay));
+        var newEl = document.getElementById("newNoActionDay");
+        if (newEl) newEl.textContent = newNo;
+        var oldNo = Math.max(0, panelState.oldVisits - (panelState.oldCallDay + panelState.oldWaDay));
+        var oldEl = document.getElementById("oldNoActionDay");
+        if (oldEl) oldEl.textContent = oldNo;
+      }
+
       function isEx() {
         return localStorage.getItem(EX_K) === "1" || localStorage.getItem(EX_K_OLD) === "1";
       }
@@ -1274,6 +1296,8 @@
 
       function updateDailyUI(oldCnt) {
         document.getElementById("dailyOldNum").textContent = oldCnt;
+        panelState.oldVisits = oldCnt;
+        updateNoActionUI();
         document.getElementById("myFpBox").textContent = "fp: " + myDeviceFp;
         document.getElementById("exStat").textContent = isEx() ? "جهازك مستبعد حاليا ولا يحسب زياراتك أو ضغطاتك" : "جهازك غير مستبعد";
         document.getElementById("exToggle").textContent = isEx() ? "إلغاء استبعاد جهازي" : "استبعاد جهازي من العد";
@@ -1318,6 +1342,9 @@
           localStorage.setItem(LOC_DAY_C, "0");
         }
         var savedDay = parseInt(localStorage.getItem(LOC_DAY_C) || "0", 10);
+        if (shouldIncrement) {
+          requestCounter(TRACK_CFG.ns, "old-d-" + curKey + "-visit", true);
+        }
         requestCounter(NS_DAY_OLD, "d-" + curKey, shouldIncrement, function(dc) {
           var finalVal = dc > 0 ? dc : savedDay;
           localStorage.setItem(LOC_DAY_C, String(finalVal));
@@ -1331,6 +1358,8 @@
         if (el) el.textContent = "...";
         requestCounter(NS_DAY_NEW, "d-" + curKey, false, function(dc) {
           if (el) el.textContent = dc;
+          panelState.newVisits = dc;
+          updateNoActionUI();
         });
       }
 
@@ -1387,6 +1416,9 @@
         if (source === "wa_card" || source === "wa_note" || source === "wa_offer" || source === "wa_offer_banner") {
           requestCounter(TRACK_CFG.ns, camp + "-wa-extra", true);
         }
+        if (source === "wa_offer_banner") {
+          requestCounter(TRACK_CFG.ns, camp + "-wa-promo", true);
+        }
         requestCounter(TRACK_CFG.ns, camp + (isRepeat ? "-rep" : "-uniq"), true);
 
         sendToCloudflare({
@@ -1418,18 +1450,20 @@
       function refreshCampaignPanel() {
         var curKey = getRiyadhDateKey();
         var fields = [
-          { id: "newCallDay", key: "new-d-" + curKey + "-call" },
+          { id: "newCallDay", key: "new-d-" + curKey + "-call", stateKey: "newCallDay" },
           { id: "newCallTot", key: "new-call" },
-          { id: "newWaDay", key: "new-d-" + curKey + "-wa" },
+          { id: "newWaDay", key: "new-d-" + curKey + "-wa", stateKey: "newWaDay" },
           { id: "newWaTot", key: "new-wa" },
           { id: "newWaExtra", key: "new-wa-extra" },
+          { id: "newWaPromo", key: "new-wa-promo" },
           { id: "newUniq", key: "new-uniq" },
           { id: "newRep", key: "new-rep" },
-          { id: "oldCallDay", key: "old-d-" + curKey + "-call" },
+          { id: "oldCallDay", key: "old-d-" + curKey + "-call", stateKey: "oldCallDay" },
           { id: "oldCallTot", key: "old-call" },
-          { id: "oldWaDay", key: "old-d-" + curKey + "-wa" },
+          { id: "oldWaDay", key: "old-d-" + curKey + "-wa", stateKey: "oldWaDay" },
           { id: "oldWaTot", key: "old-wa" },
           { id: "oldWaExtra", key: "old-wa-extra" },
+          { id: "oldWaPromo", key: "old-wa-promo" },
           { id: "oldUniq", key: "old-uniq" },
           { id: "oldRep", key: "old-rep" }
         ];
@@ -1438,6 +1472,10 @@
           if (el) el.textContent = "...";
           requestCounter(TRACK_CFG.ns, item.key, false, function(val) {
             if (el) el.textContent = val;
+            if (item.stateKey) {
+              panelState[item.stateKey] = val;
+              updateNoActionUI();
+            }
           });
         });
       }
